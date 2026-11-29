@@ -4,18 +4,18 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Car Accessories Price in Bangladesh | Rawgadz</title>
-  <meta name="description" content="Shop car interior accessories in Bangladesh: steering covers, dashboard mats, seat organizers, bumper protectors and more. Cash on Delivery nationwide.">
+  <meta name="description" content="Shop car accessories in Bangladesh: floor mats, jump starters, dashboard mats, seat organizers, bumper protectors and more. Cash on Delivery nationwide.">
   <meta name="robots" content="index, follow, max-image-preview:large">
   <link rel="canonical" href="https://www.rawgadz.com/car_accessories">
   <meta property="og:site_name" content="Rawgadz">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Car Accessories Price in Bangladesh | Rawgadz">
-  <meta property="og:description" content="Shop car interior accessories in Bangladesh: steering covers, dashboard mats, seat organizers, bumper protectors and more. Cash on Delivery nationwide.">
+  <meta property="og:description" content="Shop car accessories in Bangladesh: floor mats, jump starters, dashboard mats, seat organizers, bumper protectors and more. Cash on Delivery nationwide.">
   <meta property="og:url" content="https://www.rawgadz.com/car_accessories">
   <meta property="og:image" content="https://res.cloudinary.com/mltcbcft/image/upload/v1790498768/O1CN01UvOUiH2GvK02ncaTh_3025299077-0-cib.webp">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Car Accessories Price in Bangladesh | Rawgadz">
-  <meta name="twitter:description" content="Shop car interior accessories in Bangladesh: steering covers, dashboard mats, seat organizers, bumper protectors and more. Cash on Delivery nationwide.">
+  <meta name="twitter:description" content="Shop car accessories in Bangladesh: floor mats, jump starters, dashboard mats, seat organizers, bumper protectors and more. Cash on Delivery nationwide.">
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.rawgadz.com/"}, {"@type": "ListItem", "position": 2, "name": "Car Accessories", "item": "https://www.rawgadz.com/car_accessories"}]}</script>
   <script src="/js/favicon.js" defer></script>
   <!-- Tailwind CSS CDN -->
@@ -1614,7 +1614,8 @@
               await res.json();
 
             const resolved = window.RawgadStock && typeof window.RawgadStock.resolveProductAvailability === 'function' ? all.map(p => window.RawgadStock.resolveProductAvailability(p)) : all;
-            this.allProducts = resolved.filter(p => !p.tab || p.tab === 'normal');
+            // Steering covers live only on /car-steering-cover, not here
+            this.allProducts = resolved.filter(p => (!p.tab || p.tab === 'normal') && !(p.tags || '').toLowerCase().includes('steering cover'));
 
             this.filteredProducts =
               [...this.allProducts];
