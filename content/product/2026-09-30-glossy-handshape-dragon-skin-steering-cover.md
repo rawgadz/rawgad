@@ -12,20 +12,20 @@ description: Elevate your car’s interior with the bold Dragon Skin texture,
   classy peach wood accents, and ergonomic anti-slip grip of the Rawgadz
   Steering Cover.
 seoTitle: "Glossy Dragon Skin Hand-Shape Steering Cover | Rawgadz"
-seoDescription: "Dragon skin texture steering wheel cover with peach wood accents and ergonomic hand-shape anti-slip grip. ৳1550, Cash on Delivery across Bangladesh."
-price: 1550
+seoDescription: "Dragon skin texture steering wheel cover with peach wood accents and ergonomic hand-shape anti-slip grip. ৳1100, Cash on Delivery across Bangladesh."
+price: 1100
 tags: Car Accessories, steering cover
 types:
   - subProductId: MRA-2001
     subTitle: Red Dragon
     subImage: https://res.cloudinary.com/mltcbcft/image/upload/v1790743807/O1CN01JoBQ3625tyqilBjYS_2756927585-0-cib.webp
-    price: 1550
+    price: 1100
     available: "no"
     published: "yes"
   - subProductId: MRA-2002
     subTitle: Blue Dragon
     subImage: https://res.cloudinary.com/mltcbcft/image/upload/v1790743807/O1CN013BchY625tyqovMRLi_2756927585-0-cib.webp
-    price: 1550
+    price: 1100
     available: "yes"
     published: "yes"
 ---
