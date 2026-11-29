@@ -21,6 +21,57 @@ function sanitizeSlug(rawSlug) {
   return cleaned;
 }
 
+
+// ---------------------------------------------------------------------------
+// SEO / content helpers
+// ---------------------------------------------------------------------------
+function normalizeDate(value) {
+  if (!value) return '';
+  if (value instanceof Date && !isNaN(value)) return value.toISOString().slice(0, 10);
+  const str = String(value).trim().replace(/-{2,}/g, '-');
+  const m = str.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  if (m) return `${m[1]}-${m[2].padStart(2, '0')}-${m[3].padStart(2, '0')}`;
+  const d = new Date(str);
+  return isNaN(d) ? str : d.toISOString().slice(0, 10);
+}
+
+function stripMarkdown(str) {
+  return String(str || '')
+    .replace(/!\[[^\]]*\]\([^)]*\)/g, '')
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/[*_`#>]/g, '')
+    .replace(/\s+/g, ' ')
+    .trim();
+}
+
+function youtubeId(url) {
+  const m = String(url).match(/(?:youtube\.com\/(?:shorts\/|watch\?v=|embed\/)|youtu\.be\/)([A-Za-z0-9_-]{11})/);
+  return m ? m[1] : '';
+}
+
+// Post-process marked HTML: embed standalone YouTube links, lazy images, scrollable tables.
+function enhanceHtml(html, title) {
+  let out = html;
+  // A paragraph that only contains a YouTube link -> responsive embed (Shorts are vertical).
+  out = out.replace(/<p>\s*<a href="([^"]+)"[^>]*>[^<]*<\/a>\s*<\/p>/g, (full, href) => {
+    const id = youtubeId(href);
+    if (!id) return full;
+    const isShort = /\/shorts\//.test(href);
+    const cls = isShort ? 'yt-embed yt-short' : 'yt-embed';
+    return `<div class="${cls}"><iframe src="https://www.youtube-nocookie.com/embed/${id}" title="YouTube video" loading="lazy" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
+  });
+  // Images: lazy-load and make sure every image has alt text.
+  out = out.replace(/<img ([^>]*?)>/g, (full, attrs) => {
+    let a = attrs.replace(/\s*\/$/, '');
+    if (!/\salt="[^"]+"/.test(' ' + a)) a = a.replace(/\salt=""/, '') + ` alt="${title.replace(/"/g, '&quot;')}"`;
+    if (!/loading=/.test(a)) a += ' loading="lazy" decoding="async"';
+    return `<img ${a}>`;
+  });
+  // Tables: wrap so they scroll on mobile.
+  out = out.replace(/<table>/g, '<div class="table-wrap"><table>').replace(/<\/table>/g, '</table></div>');
+  return out;
+}
+
 function generateBlogJson() {
   if (!fs.existsSync(CONTENT_DIR)) {
     fs.mkdirSync(CONTENT_DIR, { recursive: true });
@@ -45,16 +96,26 @@ function generateBlogJson() {
     }
     if (!slug) slug = slugify(String(data.id));
 
-    const htmlContent = marked.parse(content || '');
+    const htmlContent = enhanceHtml(marked.parse(content || ''), String(data.title));
+    const imageSrc = data.imageSrc || data.image || '';
+    const excerpt = stripMarkdown(data.excerpt || data.summary || '');
+    const date = normalizeDate(data.date);
 
     blogs.push({
       id: String(data.id),
       title: data.title,
       slug,
-      date: data.date ? String(data.date).trim() : '',
-      author: data.author || 'Admin',
-      image: data.image || '',
-      summary: data.summary || '',
+      date,
+      updated: normalizeDate(data.updated) || date,
+      author: data.author || 'Rawgadz',
+      // Both naming styles: blog.html uses imageSrc/excerpt, post pages use image/summary.
+      image: imageSrc,
+      imageSrc,
+      imageAlt: data.imageAlt || String(data.title),
+      summary: excerpt,
+      excerpt,
+      seoTitle: data.seoTitle || '',
+      seoDescription: data.seoDescription || '',
       tags: Array.isArray(data.tags) ? data.tags : (typeof data.tags === 'string' ? data.tags.split(',').map(t => t.trim()).filter(Boolean) : []),
       content: htmlContent
     });

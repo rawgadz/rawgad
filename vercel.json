@@ -184,6 +184,21 @@
       "source": "/product/car-floor-mat-universal-rubber",
       "destination": "/product/car-floor-mat-pvc",
       "statusCode": 301
+    },
+    {
+      "source": "/blog/building-modern-web-applications-with-web-components-and-lit",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/minimalist-tech-setup-essential-gear-for-developers",
+      "destination": "/blog",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/the-future-of-lightweight-frontend-architecture",
+      "destination": "/blog",
+      "statusCode": 301
     }
   ],
   "functions": {

@@ -279,6 +279,25 @@ content:
         label: Main Image URL
         required: true
         description: "Paste the full image link (e.g., https://example.com/image.png)"
+      - name: imageAlt
+        type: string
+        label: Main Image Alt Text
+        required: false
+        description: "Short description of the image for Google (e.g., Toyota Corolla steering wheel with leather cover)."
+      - name: seoTitle
+        type: string
+        label: SEO Title (Google)
+        required: false
+        description: "Optional. Max ~60 characters. Leave empty to auto-generate from the title."
+      - name: seoDescription
+        type: string
+        label: SEO Meta Description (Google)
+        required: false
+        description: "Optional. 120-158 characters shown under the title in Google. Leave empty to use the excerpt."
+      - name: updated
+        type: string
+        label: Last Updated (YYYY-MM-DD)
+        required: false
       - name: tags
         type: string
         label: Tags
