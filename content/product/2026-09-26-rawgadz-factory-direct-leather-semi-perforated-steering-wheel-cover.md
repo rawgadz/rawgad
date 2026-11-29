@@ -20,7 +20,7 @@ tags: Car Accessories, steering cover
 types:
   - subProductId: MRA-0501
     published: yes
-    available: yes
+    available: no
     subTitle: Black and Red
     subImage: https://res.cloudinary.com/mltcbcft/image/upload/v1790440811/O1CN01PtYnHz25tz6cStEYd_2756927585-0-cib.webp
     price: 1860
