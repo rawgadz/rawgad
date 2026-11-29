@@ -179,6 +179,11 @@
       "source": "/cart",
       "destination": "/checkout",
       "statusCode": 301
+    },
+    {
+      "source": "/product/car-floor-mat-universal-rubber",
+      "destination": "/product/car-floor-mat-pvc",
+      "statusCode": 301
     }
   ],
   "functions": {
