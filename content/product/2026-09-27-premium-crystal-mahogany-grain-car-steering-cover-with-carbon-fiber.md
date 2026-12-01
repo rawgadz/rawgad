@@ -33,7 +33,7 @@ types:
     subTitle: Black and Gray
     subImage: https://res.cloudinary.com/mltcbcft/image/upload/v1790509576/Untitled-design-32-1.webp
     price: 2400
-    available: "yes"
+    available: "no"
     published: "yes"
 ---
 Premium Carbon Fiber & Microfiber Steering Wheel Cover
