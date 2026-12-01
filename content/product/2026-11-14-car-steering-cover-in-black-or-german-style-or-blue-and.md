@@ -8,7 +8,7 @@ imageSrc: https://res.cloudinary.com/ostvuxgl/image/upload/v1794632207/O1CN01RTr
 description: Black PU leather steering wheel cover in German style with blue and red stitching, anti-slip grip and universal fit.
 seoTitle: "PU Leather Steering Cover – German Style Black | Rawgadz"
 seoDescription: "Black PU leather steering wheel cover, German style with blue and red stitching. Universal fit, anti-slip grip. From ৳1650, Cash on Delivery in BD."
-price: 1900
+price: 1750
 tags: Car Accessories, steering cover
 types:
   - subProductId: ir000101
@@ -16,7 +16,7 @@ types:
     available: yes
     subTitle: German Style
     subImage: https://res.cloudinary.com/ostvuxgl/image/upload/v1794632207/O1CN01RTrthB1JKAcWA2tlL__2206426561009-0-cib.jpg
-    price: 1900
+    price: 1750
   - subProductId: ir000102
     published: yes
     available: yes

@@ -12,20 +12,20 @@ images:
 description: Drive in luxury with the non-slip Rawgadz Nappa Leather Steering
   Cover, backed by a 3-month replacement warranty.
 seoTitle: "German Style Nappa Leather Steering Cover | Rawgadz"
-seoDescription: "Ultra-thin German style leather steering wheel cover with super grip, universal fit and 3-month replacement warranty. ৳1990, Cash on Delivery in BD."
-price: 1990
+seoDescription: "Ultra-thin German style leather steering wheel cover with super grip, universal fit and 3-month replacement warranty. ৳1750, Cash on Delivery in BD."
+price: 1750
 tags: Car Accessories, steering cover
 types:
   - subProductId: MRA-1901
     subTitle: With Toyota Logo
     subImage: https://res.cloudinary.com/mltcbcft/image/upload/v1790698236/Upload-to-rawgadz-increase-price-2.webp
-    price: 1990
+    price: 1750
     available: "yes"
     published: "yes"
   - subProductId: MRA-1902
     subTitle: Without Logo
     subImage: https://res.cloudinary.com/mltcbcft/image/upload/v1790698236/Upload-to-rawgadz-increase-price-2.webp
-    price: 1990
+    price: 1750
     available: "yes"
     published: "yes"
 ---
