@@ -143,6 +143,12 @@ content:
         required: false
         description: "Comma-separated tags (e.g., wearables, tech, fitness)"
 
+      - name: typeLabel
+        type: string
+        label: Variant Group Label (optional)
+        required: false
+        description: 'Label shown above the main variant buttons, e.g. "Phone". Default: Type'
+
       - name: types
         type: object
         label: Product Variants
@@ -218,6 +224,13 @@ content:
                 type: string
                 label: Sub-Variant Title
                 required: true
+
+              - name: options
+                type: string
+                label: Option Choices (optional)
+                list: true
+                required: false
+                description: 'One per line as "Group: Value", e.g. "Protector Color: Purple". When set, the page shows one selector per group instead of a single Option list.'
 
               - name: subImage
                 type: string

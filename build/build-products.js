@@ -126,6 +126,23 @@ function normalizeSubProduct(sub, parentPrice = null, globalAvailable = 'no', co
       }
     }
 
+    // Optional multi-attribute choices: list of "Group: Value" strings
+    if (Array.isArray(item.options)) {
+      extraNestedProps.options = item.options
+        .map(o => String(o || ''))
+        .map(o => {
+          const i = o.indexOf(':');
+          if (i < 1) return null;
+          const name = o.slice(0, i).trim();
+          const value = o.slice(i + 1).trim();
+          return name && value ? { name, value } : null;
+        })
+        .filter(Boolean);
+      if (extraNestedProps.options.length === 0) delete extraNestedProps.options;
+    } else {
+      delete extraNestedProps.options;
+    }
+
     const nestedItem = {
       ...extraNestedProps,
       subProductId: String(item.subProductId || item.id || '').trim(),
@@ -469,7 +486,7 @@ function generateStandaloneProductHTML(rawProduct) {
           <template x-if="product.types && product.types.length > 0">
             <div class="mb-6">
               <label class="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2.5">
-                Type: <span class="text-black font-black" x-text="selectedType?.subTitle"></span>
+                <span x-text="(product.typeLabel || 'Type') + ':'"></span> <span class="text-black font-black" x-text="selectedType?.subTitle"></span>
               </label>
               <div class="flex flex-wrap gap-2.5">
                 <template x-for="(type, tIdx) in product.types" :key="tIdx">
@@ -491,8 +508,38 @@ function generateStandaloneProductHTML(rawProduct) {
             </div>
           </template>
 
+          <!-- Multi-attribute Option Selection (subProducts with options) -->
+          <template x-if="optionGroups.length > 0">
+            <div>
+              <template x-for="group in optionGroups" :key="group.name">
+                <div class="mb-6">
+                  <label class="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2.5">
+                    <span x-text="group.name + ':'"></span> <span class="text-black font-black" x-text="currentOptionValue(group.name)"></span>
+                  </label>
+                  <div class="flex flex-wrap gap-2.5">
+                    <template x-for="val in group.values" :key="group.name + val">
+                      <button
+                        type="button"
+                        @click="selectOption(group.name, val)"
+                        class="px-4 py-2 rounded-xl text-xs font-bold border transition-all flex items-center gap-2 cursor-pointer"
+                        :class="currentOptionValue(group.name) === val
+                          ? (optionValueAvailable(group.name, val) ? 'border-black bg-black text-white' : 'border-rose-600 bg-rose-50 text-neutral-700 ring-1 ring-rose-600')
+                          : (optionValueAvailable(group.name, val) ? 'border-neutral-200 bg-white text-neutral-700 hover:border-neutral-400' : 'border-neutral-200 bg-neutral-100 text-neutral-400 opacity-75 hover:border-neutral-400')"
+                      >
+                        <template x-if="swatchColor(val)">
+                          <span class="w-3.5 h-3.5 rounded-full border border-neutral-300 shrink-0" :style="'background:' + swatchColor(val)"></span>
+                        </template>
+                        <span :class="optionValueAvailable(group.name, val) ? '' : 'line-through'" x-text="val"></span>
+                      </button>
+                    </template>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </template>
+
           <!-- SubProduct Selection -->
-          <template x-if="selectedType && selectedType.subProducts && selectedType.subProducts.length > 0">
+          <template x-if="optionGroups.length === 0 && selectedType && selectedType.subProducts && selectedType.subProducts.length > 0">
             <div class="mb-6">
               <label class="block text-xs font-bold uppercase tracking-wider text-neutral-500 mb-2.5">
                 Option: <span class="text-black font-black" x-text="selectedSubProduct?.subTitle"></span>
@@ -843,6 +890,59 @@ function generateStandaloneProductHTML(rawProduct) {
 
           get isOutOfStock() {
             return !this.itemInStock;
+          },
+
+          get optionGroups() {
+            const type = this.selectedType;
+            const subs = (type && Array.isArray(type.subProducts)) ? type.subProducts : [];
+            if (!subs.some(s => Array.isArray(s.options) && s.options.length > 0)) return [];
+            const groups = [];
+            for (const s of subs) {
+              for (const o of (s.options || [])) {
+                let g = groups.find(x => x.name === o.name);
+                if (!g) { g = { name: o.name, values: [] }; groups.push(g); }
+                if (!g.values.includes(o.value)) g.values.push(o.value);
+              }
+            }
+            return groups;
+          },
+
+          optionsOf(sub) {
+            const map = {};
+            for (const o of ((sub && sub.options) || [])) map[o.name] = o.value;
+            return map;
+          },
+
+          currentOptionValue(name) {
+            return this.optionsOf(this.selectedSubProduct)[name] || '';
+          },
+
+          findSubIndex(wanted, onlyAvailable) {
+            const subs = this.selectedType ? (this.selectedType.subProducts || []) : [];
+            return subs.findIndex(s => {
+              if (onlyAvailable && s.available === false) return false;
+              const m = this.optionsOf(s);
+              return Object.keys(wanted).every(k => m[k] === wanted[k]);
+            });
+          },
+
+          optionValueAvailable(name, value) {
+            const wanted = { ...this.optionsOf(this.selectedSubProduct), [name]: value };
+            return this.findSubIndex(wanted, true) >= 0;
+          },
+
+          selectOption(name, value) {
+            const wanted = { ...this.optionsOf(this.selectedSubProduct), [name]: value };
+            let idx = this.findSubIndex(wanted, true);
+            if (idx < 0) idx = this.findSubIndex(wanted, false);
+            if (idx < 0) idx = this.findSubIndex({ [name]: value }, true);
+            if (idx < 0) idx = this.findSubIndex({ [name]: value }, false);
+            if (idx >= 0) this.selectSubProduct(idx);
+          },
+
+          swatchColor(value) {
+            const map = { purple: '#c7b3e6', blue: '#a9c6ea', black: '#1f1f1f', white: '#ffffff', red: '#d63a3a', green: '#4c8a5a', grey: '#9e9e9e', gray: '#9e9e9e', brown: '#8b5a3c', pink: '#f4b6c8', yellow: '#f2d14b', orange: '#f29a3b' };
+            return map[String(value || '').trim().toLowerCase()] || '';
           },
 
           selectType(index) {

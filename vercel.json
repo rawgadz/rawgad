@@ -62,22 +62,22 @@
     },
     {
       "source": "/product/charging-cable-protector-iphone-android",
-      "destination": "/gadgets",
+      "destination": "/product/charging-cable-protector-combo-iphone-android",
       "statusCode": 301
     },
     {
       "source": "/product/cable-protector-combo",
-      "destination": "/gadgets",
+      "destination": "/product/charging-cable-protector-combo-iphone-android",
       "statusCode": 301
     },
     {
       "source": "/product/spiral-cable-protector-for-universal-cables",
-      "destination": "/gadgets",
+      "destination": "/product/charging-cable-protector-combo-iphone-android",
       "statusCode": 301
     },
     {
       "source": "/product/charging-cable-protector-speaker-dust-protector-for-android-iphone-best-combo",
-      "destination": "/gadgets",
+      "destination": "/product/charging-cable-protector-combo-iphone-android",
       "statusCode": 301
     },
     {
