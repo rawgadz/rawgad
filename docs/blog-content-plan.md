@@ -19,6 +19,8 @@ Techland, BDShop, Daraz). We win with how-to / guide searches, then link readers
 - [x] 2026-10-17 best-steering-wheel-covers-for-2026-toyota-allion-premio-corolla-and-corolla-cross-in-bangladesh
 - [x] 2026-10-17 top-10-aesthetic-steering-wheel-covers-for-car-interiors
 - [x] 2026-12-04 car-tyre-pressure-guide-bangladesh (tyre inflator, jack)
+- [x] 2026-12-04 genuine-leather-vs-pu-leather (YouTube Truth About Leather Part 1+2; steering covers)
+- [x] 2026-12-04 history-of-the-wheel (YouTube History of the Wheel; diecast cars)
 
 ### Open (write in this order)
 - [ ] Car battery dead? How to jump start a car safely (winter = weak batteries) → jump starter
@@ -35,7 +37,6 @@ Techland, BDShop, Daraz). We win with how-to / guide searches, then link readers
 - [ ] Diecast scale guide: 1:18 vs 1:24 vs 1:32 vs 1:64 → diecast
 - [ ] Car interior organisation ideas (seat organizer, bottle holder, dashboard mat) → those products
 - [ ] Steering wheel cover size: how to measure your steering wheel → steering covers
-- [ ] Leather vs PU vs microfiber vs suede steering covers (tie in "The Truth About Leather" video) → steering covers
 - [ ] How to protect your car bumper and body from scratches in Dhaka traffic → bumper protector, wheel top guard
 - [ ] Monsoon car care checklist for Bangladesh → floor mats, inflator
 - [ ] Rolls-Royce Phantom: the story behind the icon (diecast tie-in) → diecast
@@ -50,6 +51,10 @@ Techland, BDShop, Daraz). We win with how-to / guide searches, then link readers
 - [ ] Dashboard phone holder: safe placement and driving tips → dashboard mat
 - [ ] Car interior decoration ideas that stay tasteful (crystals, strips, covers) → crystals, AC strips
 - [ ] Spare tyre care: the tyre everyone forgets → inflator, jack
+
+## Video tie-ins
+When the owner publishes a new YouTube video (youtube.com/@rawgadz), write a companion blog post that embeds it
+(YouTube link alone on its own line). History of the Wheel Episode 02 (first practical automobile) is announced.
 
 ## Ideas backlog (add new products here as they arrive)
 - EV basics in Bangladesh (when cars section goes live)
