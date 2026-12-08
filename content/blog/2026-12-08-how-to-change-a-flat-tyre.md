@@ -6,8 +6,8 @@ date: 2026-12-08
 updated: 2026-12-08
 author: iram
 excerpt: Got a flat tyre on the road? Learn how to change a car tyre safely, step by step, from where to stop and how to place the jack to the star pattern for wheel nuts and the speed limit on a spare.
-imageSrc: https://res.cloudinary.com/mltcbcft/image/upload/v1791101686/jack-plus-wrench.webp
-imageAlt: Car scissor jack with speed wrench handle for changing a flat tyre
+imageSrc: https://res.cloudinary.com/ostvuxgl/image/upload/v1796705731/photo-1568775376697-e16970e74861.webp
+imageAlt: Close-up of a flat car tyre on a parked car, waiting to be changed with a jack and spare
 seoTitle: How to Change a Flat Tyre Step by Step | Rawgadz
 seoDescription: "Step-by-step guide to change a flat car tyre safely in Bangladesh: where to stop, jack points, loosening wheel nuts, star pattern and driving on a spare."
 tags: flat tyre, car jack, wheel wrench, car care, roadside emergency, bangladesh
