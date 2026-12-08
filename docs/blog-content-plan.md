@@ -22,9 +22,9 @@ Techland, BDShop, Daraz). We win with how-to / guide searches, then link readers
 - [x] 2026-12-04 genuine-leather-vs-pu-leather (YouTube Truth About Leather Part 1+2; steering covers)
 - [x] 2026-12-04 history-of-the-wheel (YouTube History of the Wheel; diecast cars)
 - [x] 2026-12-06 how-to-jump-start-a-car-safely (jump starter, jack combo)
+- [x] 2026-12-08 how-to-change-a-flat-tyre (YouTube modern wrench video; jack combo, modern jack wrench, jump starter/inflator)
 
 ### Open (write in this order)
-- [ ] How to change a flat tyre step by step (jack & wrench, safety) → jack combo, modern jack wrench, inflator
 - [ ] Road trip checklist from Dhaka (Cox's Bazar, Sylhet, Sajek winter season) → inflator, neck pillow, seat organizer, floor mat
 - [ ] 1:24 diecast car collecting guide for beginners in Bangladesh → diecast-alloy-cars
 - [ ] Car emergency kit checklist for Bangladesh roads → jump starter, jack, AC brush
