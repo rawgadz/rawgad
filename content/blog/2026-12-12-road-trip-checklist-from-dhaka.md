@@ -6,8 +6,8 @@ date: 2026-12-12
 updated: 2026-12-12
 author: iram
 excerpt: Planning a winter drive from Dhaka to Cox's Bazar, Sylhet or Sajek? Use this checklist to prepare your car, pack the right emergency gear, handle morning fog and stay comfortable on long highway hours.
-imageSrc: https://res.cloudinary.com/ostvuxgl/image/upload/v1795926431/jump-starter-tire-inflator-6613-1.webp
-imageAlt: Portable car jump starter and tyre inflator, a must-pack item for a road trip from Dhaka
+imageSrc: https://res.cloudinary.com/ostvuxgl/image/upload/v1797064640/photo-1764012393555-8d24bb0ca709.webp
+imageAlt: A car driving on a winding highway through green forested hills on a road trip
 seoTitle: Road Trip Checklist from Dhaka (Winter) | Rawgadz
 seoDescription: "Winter road trip checklist from Dhaka to Cox's Bazar, Sylhet and Sajek: car checks, tyre pressure, fog driving tips, emergency kit and comfort gear."
 tags: road trip, car checklist, cox's bazar, sylhet, sajek, winter driving, bangladesh
