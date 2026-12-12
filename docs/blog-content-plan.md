@@ -24,9 +24,9 @@ Techland, BDShop, Daraz). We win with how-to / guide searches, then link readers
 - [x] 2026-12-06 how-to-jump-start-a-car-safely (jump starter, jack combo)
 - [x] 2026-12-08 how-to-change-a-flat-tyre (YouTube modern wrench video; jack combo, modern jack wrench, jump starter/inflator)
 - [x] 2026-12-10 seat-belt-history-and-safety (YouTube seatbelt story video; seat organizer, neck/lumbar pillow set, jump starter/inflator)
+- [x] 2026-12-12 road-trip-checklist-from-dhaka (jump starter/inflator, neck/lumbar pillow set, seat organizer, PVC floor mat; hero = product image, Cloudinary unreachable)
 
 ### Open (write in this order)
-- [ ] Road trip checklist from Dhaka (Cox's Bazar, Sylhet, Sajek winter season) → inflator, neck pillow, seat organizer, floor mat
 - [ ] 1:24 diecast car collecting guide for beginners in Bangladesh → diecast-alloy-cars
 - [ ] Car emergency kit checklist for Bangladesh roads → jump starter, jack, AC brush
 - [ ] Car floor mats: PVC vs rubber vs printed — which is best for Bangladesh rain and dust → both floor mats
