@@ -6,8 +6,8 @@ date: 2026-12-14
 updated: 2026-12-14
 author: iram
 excerpt: Flat tyre, but the wheel nut will not move? Learn the safe way to loosen a stuck wheel nut with a wheel wrench and a strong pipe, using simple leverage instead of brute force.
-imageSrc: https://res.cloudinary.com/mltcbcft/image/upload/v1791101143/jack-plus-wrench-1-1024x1024.webp
-imageAlt: A car scissor jack with a speed wrench handle used to loosen and remove car wheel nuts
+imageSrc: https://res.cloudinary.com/ostvuxgl/image/upload/v1797239062/photo-1795575634501-007e66e1347c.webp
+imageAlt: Gloved hands using a wrench to turn a wheel nut on a car wheel
 seoTitle: How to Loosen a Stuck Wheel Nut (Easy Trick) | Rawgadz
 seoDescription: "Wheel nut stuck when you change a flat tyre? Loosen it safely with a wheel wrench and a pipe for extra leverage. Step-by-step guide for Bangladesh drivers."
 tags: wheel nut, lug nut, stuck wheel nut, flat tyre, wheel wrench, car maintenance, bangladesh
