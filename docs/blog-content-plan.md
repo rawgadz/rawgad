@@ -26,6 +26,7 @@ Techland, BDShop, Daraz). We win with how-to / guide searches, then link readers
 - [x] 2026-12-10 seat-belt-history-and-safety (YouTube seatbelt story video; seat organizer, neck/lumbar pillow set, jump starter/inflator)
 - [x] 2026-12-12 road-trip-checklist-from-dhaka (jump starter/inflator, neck/lumbar pillow set, seat organizer, PVC floor mat)
 - [x] 2026-12-14 diecast-car-collecting-guide-bangladesh (diecast-alloy-cars, Rolls-Royce Phantom, 1970 Dodge Charger, M3 GTR E46 showpieces)
+- [x] 2026-12-14 how-to-loosen-stuck-wheel-nuts (YouTube stuck wheel nut / SS pipe trick video; modern jack wrench, jack combo, jump starter/inflator; extra post, hero = product image because Cloudinary console didn't load)
 
 ### Open (write in this order)
 - [ ] Car emergency kit checklist for Bangladesh roads → jump starter, jack, AC brush
