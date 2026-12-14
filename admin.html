@@ -103,6 +103,17 @@
           <span x-text="testingPathao ? 'Testing...' : 'Test Pathao'"></span>
         </button>
 
+        <!-- Export CSV -->
+        <button 
+          @click="exportCsv()" 
+          :disabled="exportingCsv || loading"
+          class="bg-white hover:bg-neutral-100 disabled:opacity-50 text-neutral-800 border border-neutral-300 font-bold text-xs uppercase tracking-wider px-3.5 py-2.5 rounded-xl transition-all flex items-center gap-1.5 cursor-pointer"
+          title="Download all matching orders as CSV"
+        >
+          <svg class="w-4 h-4 text-neutral-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5m0 0l5-5m-5 5V4"/></svg>
+          <span x-text="exportingCsv ? 'Exporting...' : 'Export CSV'"></span>
+        </button>
+
         <!-- Refresh Orders -->
         <button 
           @click="fetchOrders()" 
@@ -122,7 +133,7 @@
       <div class="flex flex-wrap gap-1.5 w-full md:w-auto">
         <template x-for="f in filters" :key="f.id">
           <button 
-            @click="activeFilter = f.id" 
+            @click="setFilter(f.id)" 
             :class="activeFilter === f.id ? 'bg-black text-white' : 'bg-neutral-100 text-neutral-600 hover:bg-neutral-200'"
             class="px-3.5 py-1.5 rounded-xl text-xs font-bold uppercase tracking-wider transition-colors cursor-pointer"
             x-text="f.label"
@@ -135,10 +146,11 @@
         <input 
           type="text" 
           x-model="searchQuery" 
+          @input="onSearchInput()"
           placeholder="Search invoice, customer, phone, TrxID, consignment..." 
           class="w-full bg-neutral-50 border border-neutral-200 rounded-xl px-4 py-2 text-xs focus:outline-none focus:border-black font-medium"
         />
-        <span x-show="searchQuery" @click="searchQuery = ''" class="absolute right-3 top-2 text-neutral-400 hover:text-black cursor-pointer text-xs">&times;</span>
+        <span x-show="searchQuery" @click="clearSearch()" class="absolute right-3 top-2 text-neutral-400 hover:text-black cursor-pointer text-xs">&times;</span>
       </div>
     </div>
 
@@ -408,13 +420,59 @@
         </table>
       </div>
 
-      <!-- Footer Info -->
-      <div class="p-4 bg-neutral-50 border-t border-neutral-200 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-neutral-500 font-medium">
-        <div>
-          Showing <span class="font-bold text-black" x-text="filteredOrders.length"></span> of <span class="font-bold text-black" x-text="allOrders.length"></span> customer orders
+      <!-- Footer Info & Pagination Controls -->
+      <div class="p-4 bg-neutral-50 border-t border-neutral-200 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-neutral-500 font-medium">
+        <div class="flex items-center gap-3">
+          <template x-if="totalOrders > 0">
+            <span>
+              Showing <span class="font-bold text-black" x-text="pageRangeStart + '–' + pageRangeEnd"></span> of <span class="font-bold text-black" x-text="totalOrders"></span> customer orders
+            </span>
+          </template>
+          <template x-if="totalOrders === 0">
+            <span>Showing <span class="font-bold text-black">0</span> customer orders</span>
+          </template>
+
+          <label class="flex items-center gap-1.5">
+            <span class="text-neutral-400">Per page:</span>
+            <select
+              :value="limit"
+              @change="changeLimit($event.target.value)"
+              class="bg-white border border-neutral-200 rounded-lg px-2 py-1 text-xs font-bold text-black focus:outline-none focus:border-black cursor-pointer"
+            >
+              <option value="25">25</option>
+              <option value="50">50</option>
+              <option value="100">100</option>
+              <option value="200">200</option>
+            </select>
+          </label>
         </div>
-        <div>
-          Order Management & Pathao Courier
+
+        <div class="flex items-center gap-1.5">
+          <button
+            @click="goToPage(1)"
+            :disabled="loading || page <= 1"
+            class="px-2.5 py-1.5 rounded-lg border border-neutral-200 bg-white hover:bg-neutral-100 disabled:opacity-40 disabled:cursor-not-allowed font-bold text-neutral-700 cursor-pointer"
+            title="First page"
+          >&laquo;</button>
+          <button
+            @click="goToPage(page - 1)"
+            :disabled="loading || page <= 1"
+            class="px-3 py-1.5 rounded-lg border border-neutral-200 bg-white hover:bg-neutral-100 disabled:opacity-40 disabled:cursor-not-allowed font-bold text-neutral-700 cursor-pointer"
+          >Prev</button>
+          <span class="px-3 py-1.5 text-neutral-700 font-bold">
+            Page <span class="text-black" x-text="page"></span> of <span class="text-black" x-text="totalPages"></span>
+          </span>
+          <button
+            @click="goToPage(page + 1)"
+            :disabled="loading || page >= totalPages"
+            class="px-3 py-1.5 rounded-lg border border-neutral-200 bg-white hover:bg-neutral-100 disabled:opacity-40 disabled:cursor-not-allowed font-bold text-neutral-700 cursor-pointer"
+          >Next</button>
+          <button
+            @click="goToPage(totalPages)"
+            :disabled="loading || page >= totalPages"
+            class="px-2.5 py-1.5 rounded-lg border border-neutral-200 bg-white hover:bg-neutral-100 disabled:opacity-40 disabled:cursor-not-allowed font-bold text-neutral-700 cursor-pointer"
+            title="Last page"
+          >&raquo;</button>
         </div>
       </div>
     </div>
@@ -831,6 +889,13 @@
 
         activeFilter: 'all',
         searchQuery: '',
+        searchTimer: null,
+
+        page: 1,
+        limit: 50,
+        totalOrders: 0,
+        totalPages: 1,
+        exportingCsv: false,
 
         selectedInvoices: [],
         bulkDispatching: false,
@@ -977,8 +1042,20 @@
         async fetchOrders() {
           this.loading = true;
           this.errorMessage = '';
+          this.selectedInvoices = [];
           try {
-            const res = await fetch('/api/order', {
+            const params = new URLSearchParams({
+              page: String(this.page),
+              limit: String(this.limit),
+            });
+            if (this.activeFilter && this.activeFilter !== 'all') {
+              params.set('filter', this.activeFilter);
+            }
+            if (this.searchQuery.trim()) {
+              params.set('search', this.searchQuery.trim());
+            }
+
+            const res = await fetch('/api/order?' + params.toString(), {
               headers: this.getAuthHeaders()
             });
             if (res.status === 401) {
@@ -987,6 +1064,16 @@
             }
             if (!res.ok) throw new Error(`HTTP error ${res.status}`);
             const data = await res.json();
+
+            this.totalOrders = typeof data.total === 'number' ? data.total : (data.orders || []).length;
+            this.totalPages = Math.max(1, Number(data.totalPages) || 1);
+
+            if (this.page > this.totalPages) {
+              this.page = this.totalPages;
+              await this.fetchOrders();
+              return;
+            }
+
             this.allOrders = data.orders || [];
           } catch (e) {
             this.errorMessage = e.message || 'Failed to load orders';
@@ -995,28 +1082,93 @@
           }
         },
 
-        get filteredOrders() {
-          const query = this.searchQuery.trim().toLowerCase();
+        setFilter(filterId) {
+          if (this.activeFilter === filterId) return;
+          this.activeFilter = filterId;
+          this.page = 1;
+          this.fetchOrders();
+        },
 
-          return this.allOrders.filter(o => {
-            if (this.activeFilter === 'ready' && (o.courier_status === 'dispatched' || o.status === 'cancelled')) return false;
-            if (this.activeFilter === 'dispatched' && o.courier_status !== 'dispatched') return false;
-            if (this.activeFilter === 'cod' && (o.payment_method || '').toLowerCase() !== 'cod') return false;
-            if (this.activeFilter === 'mfs' && !['bkash', 'nagad'].includes((o.payment_method || '').toLowerCase())) return false;
-            if (this.activeFilter === 'paid' && !(o.status === 'success' || o.verified)) return false;
+        onSearchInput() {
+          clearTimeout(this.searchTimer);
+          this.searchTimer = setTimeout(() => {
+            this.page = 1;
+            this.fetchOrders();
+          }, 300);
+        },
 
-            if (query) {
-              const inv = (o.invoice_number || '').toLowerCase();
-              const name = (o.customer?.name || '').toLowerCase();
-              const phone = (o.customer?.phone || '').toLowerCase();
-              const email = (o.customer?.email || '').toLowerCase();
-              const trx = (o.trx_id || '').toLowerCase();
-              const consignment = (o.consignment_id || '').toLowerCase();
-              return inv.includes(query) || name.includes(query) || phone.includes(query) || email.includes(query) || trx.includes(query) || consignment.includes(query);
+        clearSearch() {
+          clearTimeout(this.searchTimer);
+          this.searchQuery = '';
+          this.page = 1;
+          this.fetchOrders();
+        },
+
+        goToPage(targetPage) {
+          const next = Math.min(this.totalPages, Math.max(1, Number(targetPage) || 1));
+          if (next === this.page) return;
+          this.page = next;
+          this.fetchOrders();
+        },
+
+        changeLimit(newLimit) {
+          const parsed = Math.min(200, Math.max(1, parseInt(newLimit, 10) || 50));
+          if (parsed === this.limit) return;
+          this.limit = parsed;
+          this.page = 1;
+          this.fetchOrders();
+        },
+
+        async exportCsv() {
+          this.exportingCsv = true;
+          try {
+            const params = new URLSearchParams({ format: 'csv' });
+            if (this.activeFilter && this.activeFilter !== 'all') {
+              params.set('filter', this.activeFilter);
+            }
+            if (this.searchQuery.trim()) {
+              params.set('search', this.searchQuery.trim());
             }
 
-            return true;
-          });
+            const res = await fetch('/api/order?' + params.toString(), {
+              headers: this.getAuthHeaders()
+            });
+            if (res.status === 401) {
+              this.logout();
+              return;
+            }
+            if (!res.ok) throw new Error(`Export failed (HTTP ${res.status})`);
+
+            const blob = await res.blob();
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            const dateStamp = new Date().toISOString().slice(0, 10);
+            a.href = url;
+            a.download = `rawgadz-orders-${this.activeFilter}-${dateStamp}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            URL.revokeObjectURL(url);
+            this.showToast('CSV exported successfully');
+          } catch (e) {
+            this.showToast(e.message || 'Failed to export CSV', 'error');
+          } finally {
+            this.exportingCsv = false;
+          }
+        },
+
+        get pageRangeStart() {
+          if (this.totalOrders === 0 || this.allOrders.length === 0) return 0;
+          return (this.page - 1) * this.limit + 1;
+        },
+
+        get pageRangeEnd() {
+          if (this.totalOrders === 0 || this.allOrders.length === 0) return 0;
+          return Math.min(this.totalOrders, (this.page - 1) * this.limit + this.allOrders.length);
+        },
+
+        get filteredOrders() {
+          return this.allOrders;
         },
 
         get isAllSelected() {

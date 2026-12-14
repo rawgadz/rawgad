@@ -120,6 +120,156 @@ function normalizeOrderRecord(order, isAdmin = true) {
   return normalized;
 }
 
+function buildOrderQuery({ filter, search, status, payment_method, courier_status } = {}) {
+  const conditions = [];
+
+  if (filter && filter !== "all") {
+    const f = String(filter).trim().toLowerCase();
+    if (f === "ready") {
+      conditions.push({
+        courier_status: { $ne: "dispatched" },
+        status: { $ne: "cancelled" },
+      });
+    } else if (f === "dispatched") {
+      conditions.push({ courier_status: "dispatched" });
+    } else if (f === "cod") {
+      conditions.push({ payment_method: { $regex: /^cod$/i } });
+    } else if (f === "mfs") {
+      conditions.push({ payment_method: { $regex: /^(bkash|nagad)$/i } });
+    } else if (f === "paid") {
+      conditions.push({
+        $or: [{ status: "success" }, { verified: true }],
+      });
+    }
+  }
+
+  if (status && status !== "all") {
+    conditions.push({ status: String(status).trim() });
+  }
+
+  if (payment_method && payment_method !== "all") {
+    conditions.push({ payment_method: String(payment_method).trim().toLowerCase() });
+  }
+
+  if (courier_status && courier_status !== "all") {
+    if (courier_status === "ready" || courier_status === "not_dispatched") {
+      conditions.push({
+        $or: [
+          { courier_status: { $exists: false } },
+          { courier_status: null },
+          { courier_status: "not_dispatched" },
+          { courier_status: "ready" },
+        ],
+      });
+    } else {
+      conditions.push({ courier_status: String(courier_status).trim() });
+    }
+  }
+
+  if (search && String(search).trim()) {
+    const s = String(search).trim();
+    const regex = new RegExp(s.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&"), "i");
+    conditions.push({
+      $or: [
+        { invoice_number: regex },
+        { "customer.name": regex },
+        { "customer.phone": regex },
+        { "customer.email": regex },
+        { "customer.full_address": regex },
+        { trx_id: regex },
+        { consignment_id: regex },
+        { coupon_code: regex },
+      ],
+    });
+  }
+
+  if (conditions.length === 0) return {};
+  if (conditions.length === 1) return conditions[0];
+  return { $and: conditions };
+}
+
+function escapeCsvCell(value) {
+  if (value === null || value === undefined) return "";
+  let str = String(value);
+  // Neutralize Excel/spreadsheet formula injection
+  if (/^[=+\-@\t\r]/.test(str)) {
+    str = `'${str}`;
+  }
+  if (/[",\n\r]/.test(str)) {
+    str = `"${str.replace(/"/g, '""')}"`;
+  }
+  return str;
+}
+
+function ordersToCsv(orders) {
+  const headers = [
+    "Invoice Number",
+    "Date",
+    "Customer Name",
+    "Phone",
+    "Email",
+    "District",
+    "Upazila",
+    "Address",
+    "Items",
+    "Subtotal",
+    "Discount",
+    "Coupon",
+    "Total",
+    "Payment Method",
+    "TrxID",
+    "Status",
+    "Verified",
+    "Courier Status",
+    "Consignment ID",
+    "Admin Notes",
+  ];
+
+  const rows = orders.map((o) => {
+    const itemsSummary = Array.isArray(o.items)
+      ? o.items
+          .map((item) => {
+            const name = item.name || item.title || item.productName || "Item";
+            const variant = item.variant || item.typeName || item.subProductName || "";
+            const qty = item.qty || item.quantity || 1;
+            const price = item.price ?? "";
+            return `${name}${variant ? ` (${variant})` : ""} x${qty}${price !== "" ? ` @${price}` : ""}`;
+          })
+          .join("; ")
+      : "";
+
+    const createdAt = o.created_at ? new Date(o.created_at).toISOString() : "";
+
+    return [
+      o.invoice_number || "",
+      createdAt,
+      o.customer?.name || "",
+      o.customer?.phone || "",
+      o.customer?.email || "",
+      o.customer?.district || o.customer?.jela || "",
+      o.customer?.upazila || o.customer?.upozela || "",
+      o.customer?.full_address || o.customer?.address_detail || "",
+      itemsSummary,
+      o.subtotal ?? 0,
+      o.discount_amount ?? 0,
+      o.coupon_code || "",
+      o.payment_amount ?? 0,
+      o.payment_method || "",
+      o.trx_id || "",
+      o.status || "",
+      o.verified ? "Yes" : "No",
+      o.courier_status || "not_dispatched",
+      o.consignment_id || "",
+      o.admin_notes || "",
+    ]
+      .map(escapeCsvCell)
+      .join(",");
+  });
+
+  // UTF-8 BOM so Bangla text renders cleanly in Excel
+  return "\uFEFF" + [headers.map(escapeCsvCell).join(","), ...rows].join("\r\n");
+}
+
 module.exports = async function handler(req, res) {
   setCors(req, res);
   if (req.method === "OPTIONS") return res.status(200).end();
@@ -128,10 +278,20 @@ module.exports = async function handler(req, res) {
     const ordersCol = await getOrdersCollection();
 
     // ==========================================
-    // GET: Fetch orders with search and filters
+    // GET: Fetch orders with pagination, search, filters, or CSV export
     // ==========================================
     if (req.method === "GET") {
-      const { invoice_number, search, status, payment_method, courier_status, limit = 200 } = req.query || {};
+      const {
+        invoice_number,
+        search,
+        filter,
+        status,
+        payment_method,
+        courier_status,
+        format,
+        page = 1,
+        limit = 50,
+      } = req.query || {};
 
       // Single-order lookup by invoice_number (supports both customer-facing and admin order details)
       if (invoice_number && String(invoice_number).trim()) {
@@ -156,45 +316,40 @@ module.exports = async function handler(req, res) {
       const adminUser = requireAdminAuth(req, res);
       if (!adminUser) return;
 
-      const query = {};
+      const query = buildOrderQuery({ filter, search, status, payment_method, courier_status });
 
-      if (status && status !== "all") query.status = status;
-      if (payment_method && payment_method !== "all") query.payment_method = payment_method.toLowerCase();
-      if (courier_status && courier_status !== "all") {
-        if (courier_status === "ready" || courier_status === "not_dispatched") {
-          query.$or = [
-            { courier_status: { $exists: false } },
-            { courier_status: null },
-            { courier_status: "not_dispatched" },
-            { courier_status: "ready" }
-          ];
-        } else {
-          query.courier_status = courier_status;
-        }
+      // CSV export of all matching orders
+      if (String(format || "").toLowerCase() === "csv") {
+        const rawOrders = await ordersCol.find(query).sort({ created_at: -1 }).toArray();
+        const orders = rawOrders.map((o) => normalizeOrderRecord(o, true));
+        const csv = ordersToCsv(orders);
+        const dateStamp = new Date().toISOString().slice(0, 10);
+
+        res.setHeader("Content-Type", "text/csv; charset=utf-8");
+        res.setHeader("Content-Disposition", `attachment; filename="rawgadz-orders-${dateStamp}.csv"`);
+        res.setHeader("Cache-Control", "no-store");
+        return res.status(200).send(csv);
       }
 
-      if (search && search.trim()) {
-        const s = search.trim();
-        const regex = new RegExp(s.replace(/[-\/\\^$*+?.()|[\]{}]/g, "\\$&"), "i");
-        query.$or = [
-          { invoice_number: regex },
-          { "customer.name": regex },
-          { "customer.phone": regex },
-          { "customer.email": regex },
-          { "customer.full_address": regex },
-          { trx_id: regex },
-          { consignment_id: regex },
-          { coupon_code: regex }
-        ];
-      }
+      const numLimit = Math.min(200, Math.max(1, parseInt(limit, 10) || 50));
+      const numPage = Math.max(1, parseInt(page, 10) || 1);
+      const skip = (numPage - 1) * numLimit;
 
-      const numLimit = Math.min(500, Math.max(1, parseInt(limit, 10) || 200));
-      const rawOrders = await ordersCol.find(query).sort({ created_at: -1 }).limit(numLimit).toArray();
-      const orders = rawOrders.map(o => normalizeOrderRecord(o, true));
+      const [total, rawOrders] = await Promise.all([
+        ordersCol.countDocuments(query),
+        ordersCol.find(query).sort({ created_at: -1 }).skip(skip).limit(numLimit).toArray(),
+      ]);
+
+      const totalPages = Math.max(1, Math.ceil(total / numLimit));
+      const orders = rawOrders.map((o) => normalizeOrderRecord(o, true));
 
       return ok(res, {
         count: orders.length,
-        orders
+        total,
+        page: numPage,
+        limit: numLimit,
+        totalPages,
+        orders,
       });
     }
 
