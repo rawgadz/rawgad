@@ -26,6 +26,7 @@ const PRICE_OUTPUT_FILE = path.join(ROOT_DIR, 'data', 'price.json');
 const HTML_OUTPUT_DIR = path.join(ROOT_DIR, 'product');
 const INDEX_HTML_FILE = path.join(ROOT_DIR, 'index.html');
 const GADGETS_OUTPUT_FILE = path.join(ROOT_DIR, 'gadgets.html');
+const BLOG_DIR = path.join(ROOT_DIR, 'content', 'blog');
 
 function slugify(str) {
   if (typeof str !== 'string') return '';
@@ -269,6 +270,108 @@ function buildBreadcrumbJsonLd(product) {
   return JSON.stringify(schema).replace(/</g, '\\u003c');
 }
 
+// ---- Topical cluster helpers: blog posts that link to a product, and product FAQs ----
+let blogLinkMapCache = null;
+
+// Map of product slug -> blog posts whose body links to /product/<slug>.
+function getBlogLinkMap() {
+  if (blogLinkMapCache) return blogLinkMapCache;
+  const map = new Map();
+  if (!fs.existsSync(BLOG_DIR)) { blogLinkMapCache = map; return map; }
+  const files = fs.readdirSync(BLOG_DIR).filter(f => f.endsWith('.md'));
+  for (const file of files) {
+    let parsed;
+    try {
+      parsed = matter(fs.readFileSync(path.join(BLOG_DIR, file), 'utf-8'));
+    } catch (err) {
+      console.warn(`[build-products] Skipping blog ${file} for related guides: ${err.message}`);
+      continue;
+    }
+    const { data, content } = parsed;
+    if (!data.id || !data.title) continue;
+    if (data.published !== undefined && parseYesNo(data.published) === 'no') continue;
+    let blogSlug = data.slug ? sanitizeSlug(String(data.slug)) : '';
+    if (!blogSlug) blogSlug = slugify(data.title);
+    if (!blogSlug) continue;
+    const post = {
+      slug: blogSlug,
+      title: cleanText(String(data.title)),
+      excerpt: cleanText(String(data.excerpt || data.summary || '')),
+      date: data.date instanceof Date ? data.date.toISOString().slice(0, 10) : String(data.date || '')
+    };
+    const linked = new Set();
+    const re = /(?:https?:\/\/(?:www\.)?rawgadz\.com)?\/product\/([a-z0-9-]+)/gi;
+    let m;
+    while ((m = re.exec(content || '')) !== null) linked.add(m[1].toLowerCase());
+    for (const productSlug of linked) {
+      if (!map.has(productSlug)) map.set(productSlug, []);
+      map.get(productSlug).push(post);
+    }
+  }
+  for (const posts of map.values()) posts.sort((a, b) => b.date.localeCompare(a.date));
+  blogLinkMapCache = map;
+  return map;
+}
+
+function normalizeFaq(rawFaq) {
+  if (!Array.isArray(rawFaq)) return [];
+  return rawFaq
+    .map(item => ({
+      q: cleanText(String((item && (item.q || item.question)) || '')),
+      a: String((item && (item.a || item.answer)) || '').trim()
+    }))
+    .filter(item => item.q && item.a);
+}
+
+function buildFaqJsonLd(faq) {
+  if (!faq.length) return '';
+  const schema = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faq.map(item => ({
+      '@type': 'Question',
+      name: item.q,
+      acceptedAnswer: { '@type': 'Answer', text: cleanText(item.a) }
+    }))
+  };
+  return JSON.stringify(schema).replace(/</g, '\\u003c');
+}
+
+function buildFaqSectionHtml(faq) {
+  if (!faq.length) return '';
+  const items = faq.map(item => `
+        <details class="group bg-white border border-neutral-200 rounded-2xl p-5">
+          <summary class="cursor-pointer list-none flex items-center justify-between gap-4 font-bold text-neutral-900">
+            <h3 class="text-base">${escapeHtml(item.q)}</h3>
+            <span class="text-neutral-400 group-open:rotate-45 transition-transform text-xl leading-none">+</span>
+          </summary>
+          <div class="mt-3 text-sm text-neutral-700 leading-relaxed">${escapeHtml(item.a).replace(/\n+/g, '<br>')}</div>
+        </details>`).join('');
+  return `
+    <section class="mt-16 border-t border-neutral-200 pt-10" aria-label="Frequently Asked Questions">
+      <h2 class="text-xl font-black tracking-tight mb-6">Frequently Asked Questions</h2>
+      <div class="space-y-3">${items}
+      </div>
+    </section>`;
+}
+
+function buildRelatedGuidesHtml(product) {
+  const posts = (getBlogLinkMap().get(String(product.slug).toLowerCase()) || []).slice(0, 6);
+  if (!posts.length) return '';
+  const cards = posts.map(post => `
+        <a href="/blog/${escapeHtml(post.slug)}" class="block bg-white border border-neutral-200 rounded-2xl p-5 hover:border-neutral-400 hover:shadow-sm transition-all">
+          <h3 class="font-bold text-neutral-900 leading-snug">${escapeHtml(post.title)}</h3>
+          ${post.excerpt ? `<p class="mt-2 text-sm text-neutral-600 leading-relaxed">${escapeHtml(truncateAtWord(post.excerpt, 140))}</p>` : ''}
+          <span class="mt-3 inline-block text-xs font-bold uppercase tracking-wider text-neutral-900">Read guide &rarr;</span>
+        </a>`).join('');
+  return `
+    <section class="mt-16 border-t border-neutral-200 pt-10" aria-label="Related guides">
+      <h2 class="text-xl font-black tracking-tight mb-6">Related Guides</h2>
+      <div class="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">${cards}
+      </div>
+    </section>`;
+}
+
 function buildProductJsonLd(product) {
   const canonicalUrl = productUrl(product);
   const priceRange = product.priceRange || { min: product.price, max: product.price };
@@ -368,6 +471,8 @@ function generateStandaloneProductHTML(rawProduct) {
   const sanitizedProductJson = JSON.stringify(product).replace(/</g, '\\u003c');
   const jsonLd = buildProductJsonLd(product);
   const breadcrumbJsonLd = buildBreadcrumbJsonLd(product);
+  const faqItems = normalizeFaq(product.faq);
+  const faqJsonLd = buildFaqJsonLd(faqItems);
   const seoTitle = buildSeoTitle(product);
   const seoDescription = buildSeoDescription(product);
   const canonicalUrl = productUrl(product);
@@ -395,7 +500,8 @@ function generateStandaloneProductHTML(rawProduct) {
   <meta name="twitter:description" content="${escapeHtml(seoDescription)}">
   <meta name="twitter:image" content="${escapeHtml(initialImage || '')}">
   <script type="application/ld+json">${jsonLd}</script>
-  <script type="application/ld+json">${breadcrumbJsonLd}</script>
+  <script type="application/ld+json">${breadcrumbJsonLd}</script>${faqJsonLd ? `
+  <script type="application/ld+json">${faqJsonLd}</script>` : ''}
   <script src="/js/favicon.js" defer></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
@@ -747,8 +853,10 @@ function generateStandaloneProductHTML(rawProduct) {
     <!-- Long Content Section -->
     <div class="mt-16 border-t border-neutral-200 pt-10" x-show="product.content">
       <h2 class="text-xl font-black tracking-tight mb-6">Product Details</h2>
-      <div class="prose max-w-none text-neutral-700 bg-white p-6 md:p-8 rounded-2xl border border-neutral-200" x-html="product.content"></div>
+      <div class="prose max-w-none text-neutral-700 bg-white p-6 md:p-8 rounded-2xl border border-neutral-200" x-html="product.content">${product.content || ''}</div>
     </div>
+${buildFaqSectionHtml(faqItems)}
+${buildRelatedGuidesHtml(product)}
   </main>
 
   <script>

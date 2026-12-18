@@ -25,6 +25,17 @@ reviews:
   - https://res.cloudinary.com/ostvuxgl/image/upload/v1796208658/rawgadz-customer-review-09.webp
   - https://res.cloudinary.com/ostvuxgl/image/upload/v1796208651/rawgadz-customer-review-08.webp
   - https://res.cloudinary.com/ostvuxgl/image/upload/v1796208577/rawgadz-customer-review-03.webp
+faq:
+  - q: "এই জাম্প স্টার্টার দিয়ে কোন গাড়ি স্টার্ট করা যায়?"
+    a: "এটি 12V ব্যাটারির গাড়ির জন্য, যেমন Axio, Premio, Allion, Corolla-এর মতো সাধারণ প্রাইভেট কার। পুরোপুরি ডেড (0V) ব্যাটারির জন্য এতে force start মোডও আছে। আপনার গাড়ি নিয়ে নিশ্চিত না হলে অর্ডারের আগে 01608-331322 নম্বরে কল করুন।"
+  - q: "টায়ারে কত প্রেশার দেবো, বুঝব কীভাবে?"
+    a: "ড্রাইভারের দরজার পাশে বা ফুয়েল ক্যাপের ভেতরে গাড়ির কোম্পানির দেওয়া প্রেশার লেখা থাকে। সেই সংখ্যা ডিসপ্লেতে সেট করে দিন, প্রেশার পৌঁছালে পাম্প নিজে থেকেই বন্ধ হয়ে যাবে। টায়ার ঠান্ডা থাকা অবস্থায় প্রেশার মাপা সবচেয়ে ঠিক।"
+  - q: "ব্যাটারি চার্জ শেষ হলে টায়ারে হাওয়া দেওয়া যাবে?"
+    a: "হ্যাঁ। সাথে থাকা 3 মিটার কেবল দিয়ে গাড়ির 12V সিগারেট লাইটার সকেটে লাগিয়েও পাম্প চালানো যায়। নিজের ব্যাটারি চার্জ করবেন Type-C কেবল দিয়ে।"
+  - q: "ওয়ারেন্টি কত দিনের?"
+    a: "১ বছরের রিপ্লেসমেন্ট ওয়ারেন্টি। ১ বছরের মধ্যে প্রোডাক্টে সমস্যা হলে আমরা রিপ্লেস করে দেবো।"
+  - q: "ডেলিভারি চার্জ আর পেমেন্ট কীভাবে?"
+    a: "ঢাকার ভেতরে ডেলিভারি ৳60, ঢাকার বাইরে ৳90। ক্যাশ অন ডেলিভারি, প্রোডাক্ট চেক করে টাকা দেবেন। যেকোনো প্রশ্নে কল করুন 01608-331322।"
 ---
 ## Jump Start Your Car & Inflate Tyres, Anywhere
 
@@ -42,6 +53,28 @@ A dead battery or a flat tyre no longer means waiting for help. This 4-in-1 emer
 
 **📦 What's in the Box:**  
 Jump Starter / Air Pump, Hard Carry Case, Anti-Reverse Battery Clamps, 36cm Air Hose, 3m Cigarette Lighter Cable, USB Charging Cable, 4 Air Nozzle Adapters
+
+### Why Every Car in Bangladesh Should Carry One
+
+A battery often dies at the worst moment: after a long jam on Airport Road, after the car sat unused during Eid, or when the headlights were left on overnight. In the monsoon, potholes and hidden nails on flooded roads also mean more flat and low tyres. With this unit in the boot you don't need to find another car and jumper cables, or push a flat tyre to the nearest petrol pump.
+
+### How to Jump Start Your Car with It
+
+1. Switch off the ignition, lights and AC.
+2. Connect the **red clamp to the battery's positive (+)** terminal and the **black clamp to negative (−)** or a bare metal point on the engine.
+3. Turn on the jump starter, then start the car.
+4. Once the engine runs, remove the black clamp first, then the red one.
+5. Recharge the jump starter with the Type-C cable so it is ready for next time.
+
+Step-by-step photos and safety tips: [How to jump start a car safely](/blog/how-to-jump-start-a-car-safely).
+
+### How to Inflate a Tyre
+
+Screw the air hose onto the tyre valve, set the target pressure (use the number on your driver's door sticker, not the number on the tyre wall), choose the Car mode and press start. The pump stops by itself at the set pressure. The 4 nozzle adapters also handle motorcycle and bicycle tyres and balls. More on correct pressure: [Car tyre pressure guide for Bangladesh](/blog/car-tyre-pressure-guide-bangladesh).
+
+### Pair It With a Jack for Full Roadside Cover
+
+The inflator handles slow leaks and low tyres. For a real puncture you need to change the wheel, so keep a [car jack and wrench combo](/product/jack-and-wrench-combo-for-car-15t-2t-and-3t) in the boot as well.
 
 **Warranty:**  
 ***1 Year Replacement Warranty. If the product develops a fault within 1 year, we will replace it.***

@@ -143,6 +143,20 @@ content:
         required: false
         description: "Comma-separated tags (e.g., wearables, tech, fitness)"
 
+      - name: faq
+        type: object
+        label: FAQ (questions and answers)
+        list: true
+        required: false
+        description: "Optional. Shown as 'Frequently Asked Questions' on the product page (with FAQ schema for Google)."
+        fields:
+          - name: q
+            type: string
+            label: Question
+          - name: a
+            type: text
+            label: Answer
+
       - name: typeLabel
         type: string
         label: Variant Group Label (optional)

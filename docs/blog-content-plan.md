@@ -29,30 +29,54 @@ Techland, BDShop, Daraz). We win with how-to / guide searches, then link readers
 - [x] 2026-12-14 how-to-loosen-stuck-wheel-nuts (YouTube stuck wheel nut / SS pipe trick video; modern jack wrench, jack combo, jump starter/inflator; extra post)
 
 ### Open (write in this order)
-- [ ] Car emergency kit checklist for Bangladesh roads → jump starter, jack, AC brush
+
+Topical clusters: one cluster at a time so Google sees full topic coverage. Every post links to its
+cluster pillar + 1–2 sibling posts + 2–4 products. Product pages automatically show a "Related Guides"
+box listing every blog post that links to them, so each product link also builds a link back.
+When a new pillar is published, also add a link to it from the older posts in that cluster.
+
+#### Cluster 1: Roadside emergency & tyres (products: jump starter/inflator, jack combo, modern jack wrench)
+Pillar: car-emergency-kit-checklist (new). Already in this cluster: tyre pressure, jump start, flat tyre,
+stuck wheel nuts, road trip checklist.
+- [ ] PILLAR: Car emergency kit checklist for Bangladesh roads → jump starter, jack combo, modern wrench, AC brush
+- [ ] Which car jack do I need? 1.5 ton vs 2 ton vs 3 ton explained → jack combo
+- [ ] Portable tyre inflator vs petrol pump air: is it worth buying? → inflator
+- [ ] Spare tyre care: the tyre everyone forgets → inflator, jack
+- [ ] Monsoon car care checklist for Bangladesh → floor mats, inflator
+- [ ] Fuel saving tips for Bangladesh drivers (tyre pressure, AC, idling) → inflator
+
+#### Cluster 2: Steering wheel covers (products: all steering covers)
+Pillar: the-ultimate-guide-to-steering-wheel-covers-2026-edition (exists). Already in this cluster:
+best covers for Allion/Premio/Corolla, top 10 aesthetic covers, genuine vs PU leather.
+- [ ] Steering wheel cover size: how to measure your steering wheel → steering covers
+- [ ] How to clean and care for a steering wheel cover → steering covers
+- [ ] Hot steering wheel in summer: causes and fixes → steering covers
+- [ ] Steering cover materials compared: Nappa, microfiber, suede, wood grain, carbon → steering covers
+
+#### Cluster 3: Interior comfort, organisation & protection (products: floor mats, pillow set, seat organizer, bottle holder, dashboard mat, AC brush, AC strips, bumper protector, wheel top guard, door bowl handle film, crystals)
+- [ ] PILLAR: Car interior accessories guide for Bangladesh: comfort, cleanliness and protection → mix
 - [ ] Car floor mats: PVC vs rubber vs printed — which is best for Bangladesh rain and dust → both floor mats
 - [ ] How to clean car AC vents and remove interior dust → AC vent brush, AC decoration strips
 - [ ] Back pain on long drives: neck pillow & lumbar support guide → memory foam pillow set
-- [ ] Gift ideas for car lovers in Bangladesh → diecast, steering covers, pillow set, crystals
-- [ ] Which car jack do I need? 1.5 ton vs 2 ton vs 3 ton explained → jack combo
-- [ ] Portable tyre inflator vs petrol pump air: is it worth buying? → inflator
-- [ ] Diecast scale guide: 1:18 vs 1:24 vs 1:32 vs 1:64 → diecast
 - [ ] Car interior organisation ideas (seat organizer, bottle holder, dashboard mat) → those products
-- [ ] Steering wheel cover size: how to measure your steering wheel → steering covers
-- [ ] How to protect your car bumper and body from scratches in Dhaka traffic → bumper protector, wheel top guard
-- [ ] Monsoon car care checklist for Bangladesh → floor mats, inflator
-- [ ] Rolls-Royce Phantom: the story behind the icon (diecast tie-in) → diecast
-- [ ] 1970 Dodge Charger: why it's the most famous muscle car (diecast tie-in) → diecast
-- [ ] BMW M3 GTR E46: the race car that became a legend (diecast tie-in) → diecast
-- [ ] First 10 accessories to buy for a new or reconditioned car in Bangladesh → mix
-- [ ] Toyota Axio / Premio / Allion owner's accessory guide → mix
-- [ ] Family car (Noah, Hiace, Voxy) comfort & organisation guide → seat bags, pillow, floor mat
-- [ ] How to clean and care for a steering wheel cover → steering covers
-- [ ] Hot steering wheel in summer: causes and fixes → steering covers
-- [ ] Fuel saving tips for Bangladesh drivers (tyre pressure, AC, idling) → inflator
+- [ ] How to protect your car bumper, doors and body from scratches in Dhaka traffic → bumper protector, wheel top guard, door bowl handle film
 - [ ] Dashboard phone holder: safe placement and driving tips → dashboard mat
 - [ ] Car interior decoration ideas that stay tasteful (crystals, strips, covers) → crystals, AC strips
-- [ ] Spare tyre care: the tyre everyone forgets → inflator, jack
+- [ ] Family car (Noah, Hiace, Voxy) comfort & organisation guide → seat bags, pillow, floor mat
+
+#### Cluster 4: Die-cast model cars (products: 1:24 diecast cars, Supra A80, Skyline R34, 1:32 Charger R/T, Rolls-Royce Phantom, 1970 Dodge Charger, M3 GTR E46)
+Pillar: diecast-car-collecting-guide-bangladesh (exists). Already in this cluster: history of the wheel.
+- [ ] Diecast scale guide: 1:18 vs 1:24 vs 1:32 vs 1:64 → 1:24 and 1:32 models
+- [ ] Toyota Supra A80: why the 90s icon is still loved (diecast tie-in) → Supra A80 model
+- [ ] Nissan Skyline GT-R R34: the story behind "Godzilla" (diecast tie-in) → Skyline R34 model
+- [ ] 1970 Dodge Charger: why it's the most famous muscle car (diecast tie-in) → both Charger models
+- [ ] Rolls-Royce Phantom: the story behind the icon (diecast tie-in) → Rolls-Royce model
+- [ ] BMW M3 GTR E46: the race car that became a legend (diecast tie-in) → M3 GTR model
+
+#### Cross-cluster hub posts (link into several clusters)
+- [ ] Gift ideas for car lovers in Bangladesh → diecast, steering covers, pillow set, crystals
+- [ ] First 10 accessories to buy for a new or reconditioned car in Bangladesh → mix
+- [ ] Toyota Axio / Premio / Allion owner's accessory guide → mix
 
 ## Video tie-ins
 When the owner publishes a new YouTube video (youtube.com/@rawgadz), write a companion blog post that embeds it

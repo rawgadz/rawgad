@@ -3,7 +3,7 @@ id: "04"
 slug: car-tyre-pressure-guide-bangladesh
 title: "Car Tyre Pressure Guide for Bangladesh: Correct PSI, How to Check and Common Mistakes"
 date: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-18
 author: iram
 excerpt: How much air should your car tyres have? Learn where to find the correct PSI for your Axio, Premio, Corolla or Noah, how to check tyre pressure properly, and the mistakes most Bangladeshi drivers make at the petrol pump.
 imageSrc: https://res.cloudinary.com/ostvuxgl/image/upload/v1796377524/photo-1613214036979-1c6a7e0cf677.webp
@@ -152,6 +152,15 @@ If a tyre goes completely flat, you will also need a proper jack to change it. O
 - Watch for pulling, heavy steering and uneven wear.
 
 ---
+
+## More Roadside Guides
+
+Tyre pressure is one part of being ready on the road. These guides cover the rest:
+
+- [How to change a flat tyre](/blog/how-to-change-a-flat-tyre): step by step, with safety tips for busy roads
+- [How to loosen stuck wheel nuts](/blog/how-to-loosen-stuck-wheel-nuts): when the nuts won't move
+- [How to jump start a car safely](/blog/how-to-jump-start-a-car-safely): for a dead battery
+- [Road trip checklist from Dhaka](/blog/road-trip-checklist-from-dhaka): what to check before a long drive
 
 ## Frequently Asked Questions (প্রশ্ন ও উত্তর)
 
