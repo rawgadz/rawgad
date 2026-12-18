@@ -3,7 +3,7 @@ id: "06"
 slug: history-of-the-wheel
 title: "History of the Wheel: Who Invented It, and How It Led to the First Car"
 date: 2026-12-04
-updated: 2026-12-04
+updated: 2026-12-18
 author: iram
 excerpt: Who really invented the wheel – Mesopotamia or Europe? Follow the 5,000-year journey from solid wooden discs to spoked chariot wheels, steam carriages, the Otto engine and Karl Benz's first car, with our Bangla documentary video.
 imageAlt: Old wooden spoked cart wheel – the history of the wheel from 3500 BC to the first automobile
@@ -99,7 +99,7 @@ The four strokes of the **Otto cycle** still power most petrol cars today, inclu
 
 ## Just Before the Automobile: Karl Benz
 
-Karl Benz put all of this together. He built a light three-wheeled vehicle around a petrol engine in 1885 in Mannheim, Germany, and on 29 January 1886 he applied for German patent DRP No. 37435. Historians generally treat the 1886 Benz Patent-Motorwagen as the first proper car, and that is where Episode 02 of our series will pick up the story.
+Karl Benz put all of this together. He built a light three-wheeled vehicle around a petrol engine in 1885 in Mannheim, Germany, and on 29 January 1886 he applied for German patent DRP No. 37435. Historians generally treat the 1886 Benz Patent-Motorwagen as the first proper car, and that is where Episode 02 of our series picks up the story: read [how the first car worked](/blog/how-the-first-car-worked-benz-patent-motorwagen).
 
 From a wooden disc in a marsh to a petrol engine on three wheels, it took more than 5,000 years. And every car on the road today still rolls on the same basic idea: a wheel turning on an axle.
 

@@ -27,6 +27,7 @@ Techland, BDShop, Daraz). We win with how-to / guide searches, then link readers
 - [x] 2026-12-12 road-trip-checklist-from-dhaka (jump starter/inflator, neck/lumbar pillow set, seat organizer, PVC floor mat)
 - [x] 2026-12-14 diecast-car-collecting-guide-bangladesh (diecast-alloy-cars, Rolls-Royce Phantom, 1970 Dodge Charger, M3 GTR E46 showpieces)
 - [x] 2026-12-14 how-to-loosen-stuck-wheel-nuts (YouTube stuck wheel nut / SS pipe trick video; modern jack wrench, jack combo, jump starter/inflator; extra post)
+- [x] 2026-12-18 how-the-first-car-worked-benz-patent-motorwagen (YouTube Episode 02 first car / Benz Patent-Motorwagen video; diecast-alloy-cars, 1:24 Supra A80, 1:32 1970 Dodge Charger R/T, /car-steering-cover; history-of-the-wheel now links to it)
 
 ### Open (write in this order)
 
@@ -80,7 +81,7 @@ Pillar: diecast-car-collecting-guide-bangladesh (exists). Already in this cluste
 
 ## Video tie-ins
 When the owner publishes a new YouTube video (youtube.com/@rawgadz), write a companion blog post that embeds it
-(YouTube link alone on its own line). History of the Wheel Episode 02 (first practical automobile) is announced.
+(YouTube link alone on its own line). History of the Wheel Episode 02 (first practical automobile, video L-1ocVFhyDg) is published with its companion post how-the-first-car-worked-benz-patent-motorwagen (2026-12-18).
 
 ## Ideas backlog (add new products here as they arrive)
 - EV basics in Bangladesh (when cars section goes live)
