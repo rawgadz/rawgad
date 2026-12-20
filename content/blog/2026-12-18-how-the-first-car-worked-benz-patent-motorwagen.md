@@ -3,7 +3,7 @@ id: "13"
 slug: how-the-first-car-worked-benz-patent-motorwagen
 title: "How the First Car Worked: Inside the 1886 Benz Patent-Motorwagen"
 date: 2026-12-18
-updated: 2026-12-18
+updated: 2026-12-20
 author: iram
 excerpt: The world's first car had three wheels, no steering wheel and less than one horsepower. See how the 1886 Benz Patent-Motorwagen started, got its fuel, drove its wheels, steered and stopped, with our Bangla video.
 imageSrc: https://res.cloudinary.com/mltcbcft/image/upload/c_pad,ar_16:9,b_white,w_1200,q_auto,f_webp/v1794376246/892527401_3948424145297525_5272517489158933578_n_1.png
@@ -107,7 +107,7 @@ The trip doubled as the world's first road test:
 - They collected cooling water from wells and ditches along the way.
 - On steep hills they had to push, and her feedback led Karl to add another gear.
 
-Her drive proved that the motor car could be useful, and it gave Karl a list of practical improvements.
+Her drive proved that the motor car could be useful, and it gave Karl a list of practical improvements. To see how Karl's small workshop later joined Gottlieb Daimler's company and became a global brand, read our [Mercedes-Benz history](/blog/mercedes-benz-history).
 
 ---
 
