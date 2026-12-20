@@ -88,3 +88,7 @@ NEXT (write before the Open list): "Skid vs Slip" video (B5UdfbyqUf4, slip angle
 ## Ideas backlog (add new products here as they arrive)
 - EV basics in Bangladesh (when cars section goes live)
 - Gadget posts when gadgets tab gets real products
+
+## Hero image pending
+Posts published with a fallback product photo because Cloudinary could not be opened. The scheduled run replaces these first (STEP H).
+- [ ] how-the-first-car-worked-benz-patent-motorwagen (Unsplash photo-1788879733080-b68b5d72baf4 chosen: early motor car with wooden spoked wheels beside a horse carriage in a museum)
