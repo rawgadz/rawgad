@@ -6,8 +6,8 @@ date: 2026-12-20
 updated: 2026-12-20
 author: iram
 excerpt: Who was Mercedes, why does the star have three points, and how did two rival companies become Mercedes-Benz? The full story from Karl Benz and Gottlieb Daimler to ABS, ESP and PRE-SAFE, with our Bangla video.
-imageSrc: https://res.cloudinary.com/ostvuxgl/image/upload/c_pad,ar_16:9,b_white,w_1200,q_auto,f_webp/v1794547471/Untitled_Design_62.jpg
-imageAlt: 1:24 die-cast alloy luxury car model on a white background – Mercedes-Benz history and classic car icons
+imageSrc: https://res.cloudinary.com/ostvuxgl/image/upload/v1797759820/photo-1434285692992-0a83b5617f7e.webp
+imageAlt: Vintage car steering wheel and wooden dashboard seen through the window – Mercedes-Benz history from 1886 to today
 seoTitle: "Mercedes-Benz History: Name, Star & Story | Rawgadz"
 seoDescription: Who was Mercedes, what the three-pointed star means and how Daimler and Benz merged in 1926. The Mercedes-Benz story, from 1886 to ABS, ESP and PRE-SAFE.
 tags: Mercedes-Benz, car history, Karl Benz, Gottlieb Daimler, video
