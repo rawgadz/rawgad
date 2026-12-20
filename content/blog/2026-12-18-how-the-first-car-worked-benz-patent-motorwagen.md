@@ -6,8 +6,8 @@ date: 2026-12-18
 updated: 2026-12-20
 author: iram
 excerpt: The world's first car had three wheels, no steering wheel and less than one horsepower. See how the 1886 Benz Patent-Motorwagen started, got its fuel, drove its wheels, steered and stopped, with our Bangla video.
-imageSrc: https://res.cloudinary.com/mltcbcft/image/upload/c_pad,ar_16:9,b_white,w_1200,q_auto,f_webp/v1794376246/892527401_3948424145297525_5272517489158933578_n_1.png
-imageAlt: 1:24 die-cast alloy model car on a white background – how the first car, the 1886 Benz Patent-Motorwagen, worked
+imageSrc: https://res.cloudinary.com/ostvuxgl/image/upload/v1797762401/photo-1788879733080-b68b5d72baf4.webp
+imageAlt: Early open-top motor car with blue spoked wheels and buttoned leather seat beside a horse-drawn carriage in a car museum
 seoTitle: "How the First Car Worked: Benz Motorwagen | Rawgadz"
 seoDescription: How did the first car run on 0.75 hp? Inside the 1886 Benz Patent-Motorwagen's engine, flywheel start, carburettor, belt drive, steering and brakes.
 tags: first car, Benz Patent-Motorwagen, car history, automobile, video

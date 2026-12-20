@@ -91,4 +91,4 @@ NEXT (write before the Open list): "Skid vs Slip" video (B5UdfbyqUf4, slip angle
 
 ## Hero image pending
 Posts published with a fallback product photo because Cloudinary could not be opened. The scheduled run replaces these first (STEP H).
-- [ ] how-the-first-car-worked-benz-patent-motorwagen (Unsplash photo-1788879733080-b68b5d72baf4 chosen: early motor car with wooden spoked wheels beside a horse carriage in a museum)
+- [x] how-the-first-car-worked-benz-patent-motorwagen (fixed 2026-12-20)
