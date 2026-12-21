@@ -86,6 +86,7 @@ function generateBlogJson() {
     const { data, content } = matter(fileContent);
 
     if (!data.id || !data.title) continue;
+    if (data.published !== undefined && /^(no|false)$/i.test(String(data.published).trim())) continue;
 
     let slug = '';
     if (data.slug) {
@@ -116,12 +117,17 @@ function generateBlogJson() {
       excerpt,
       seoTitle: data.seoTitle || '',
       seoDescription: data.seoDescription || '',
+      cluster: String(data.cluster || 'guides').trim().toLowerCase(),
+      pillar: data.pillar === true || String(data.pillar).toLowerCase() === 'yes' || String(data.pillar).toLowerCase() === 'true',
+      // YouTube videos embedded on their own line (used for VideoObject schema).
+      videoIds: [...new Set((content.match(/^\s*https?:\/\/\S+\s*$/gm) || []).map(l => youtubeId(l.trim())).filter(Boolean))],
       tags: Array.isArray(data.tags) ? data.tags : (typeof data.tags === 'string' ? data.tags.split(',').map(t => t.trim()).filter(Boolean) : []),
       content: htmlContent
     });
   }
 
-  blogs.sort((a, b) => a.id.localeCompare(b.id));
+  // Newest first (then highest id), so /blog and data/blog.json lead with fresh posts.
+  blogs.sort((a, b) => (b.date || '').localeCompare(a.date || '') || b.id.localeCompare(a.id, undefined, { numeric: true }));
 
   fs.mkdirSync(path.dirname(OUTPUT_FILE), { recursive: true });
   fs.writeFileSync(OUTPUT_FILE, JSON.stringify(blogs, null, 2));

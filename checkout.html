@@ -31,24 +31,24 @@
   <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-neutral-200 w-full shadow-xs">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
 
-      <a href="./index.html" class="font-black text-xl tracking-wider text-black uppercase hover:opacity-80 transition-opacity flex-shrink-0">
+      <a href="/" class="font-black text-xl tracking-wider text-black uppercase hover:opacity-80 transition-opacity flex-shrink-0">
         RAWGADZ
       </a>
 
       <nav class="hidden md:flex md:flex-row md:items-center md:gap-6 flex-grow justify-center">
-        <a href="./index.html" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Home</a>
-        <a href="./car_accessories.html" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Car accessories</a>
+        <a href="/" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Home</a>
+        <a href="/car_accessories" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Car accessories</a>
 
         <a
-          href="./car-steering-cover.html"
+          href="/car-steering-cover"
           class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600"
         >
           Car steering cover
         </a>
-        <a href="./gadgets.html" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Gadgets</a>
-        <a href="./car.html" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Cars</a>
-        <a href="./blog.html" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Blog</a>
-        <a href="./contact.html" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Contact</a>
+        <a href="/gadgets" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Gadgets</a>
+        <a href="/car" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Cars</a>
+        <a href="/blog" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Blog</a>
+        <a href="/contact" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Contact</a>
       </nav>
 
       <div class="flex items-center gap-3 ml-auto flex-shrink-0">
@@ -71,19 +71,19 @@
     </div>
 
     <div x-show="mobileMenuOpen" x-transition @click.away="mobileMenuOpen = false" class="md:hidden flex flex-col absolute top-16 left-0 right-0 bg-white border-b border-neutral-200 p-6 shadow-xl z-50 gap-4" style="display: none;">
-      <a href="./index.html" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Home</a>
-      <a href="./car_accessories.html" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Car accessories</a>
+      <a href="/" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Home</a>
+      <a href="/car_accessories" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Car accessories</a>
 
       <a
-        href="./car-steering-cover.html"
+        href="/car-steering-cover"
         class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600"
       >
         Car steering cover
       </a>
-      <a href="./gadgets.html" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Gadgets</a>
-      <a href="./car.html" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Cars</a>
-      <a href="./blog.html" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Blog</a>
-      <a href="./contact.html" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Contact</a>
+      <a href="/gadgets" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Gadgets</a>
+      <a href="/car" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Cars</a>
+      <a href="/blog" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Blog</a>
+      <a href="/contact" class="hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600">Contact</a>
     </div>
   </header>
 
@@ -356,7 +356,7 @@
             <!-- Empty Cart Notice -->
             <div x-show="cartItems.length === 0" class="text-center py-8">
               <p class="text-neutral-400 font-bold text-xs uppercase tracking-wider mb-4">Your cart is empty.</p>
-              <a href="./index.html#shop" class="inline-block bg-black text-white font-bold text-xs uppercase tracking-wider px-6 py-2.5 rounded-xl">Continue Shopping</a>
+              <a href="/#shop" class="inline-block bg-black text-white font-bold text-xs uppercase tracking-wider px-6 py-2.5 rounded-xl">Continue Shopping</a>
             </div>
 
             <!-- Cart Items List -->

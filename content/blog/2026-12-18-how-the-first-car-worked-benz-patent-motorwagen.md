@@ -11,6 +11,7 @@ imageAlt: Early open-top motor car with blue spoked wheels and buttoned leather 
 seoTitle: "How the First Car Worked: Benz Motorwagen | Rawgadz"
 seoDescription: How did the first car run on 0.75 hp? Inside the 1886 Benz Patent-Motorwagen's engine, flywheel start, carburettor, belt drive, steering and brakes.
 tags: first car, Benz Patent-Motorwagen, car history, automobile, video
+cluster: car-history
 ---
 Your car starts with the turn of a key or the push of a button. The very first car needed someone to grab a heavy flywheel and spin it by hand. It had three wheels, no steering wheel, no accelerator pedal and an engine that made less than one horsepower. Yet it worked, and every Axio, Premio and Corolla on Dhaka's roads today is its descendant.
 

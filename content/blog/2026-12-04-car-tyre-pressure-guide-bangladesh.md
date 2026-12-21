@@ -11,6 +11,7 @@ imageAlt: Close-up of car tyre tread – checking the correct tyre pressure in B
 seoTitle: Car Tyre Pressure Guide (PSI) for Bangladesh | Rawgadz
 seoDescription: Correct car tyre pressure for Bangladeshi drivers – where to find your PSI, how to check it cold, bar/kPa conversion, and mistakes that waste fuel.
 tags: tyre pressure, tire inflator, car care, bangladesh
+cluster: roadside
 ---
 Ask ten drivers in Dhaka how much air their tyres need and you will hear ten different answers: "32 diye din", "35 bhalo", "mechanic ja bole". The truth is simpler. **Every car has one correct tyre pressure, set by the car maker, and it is printed on your car.** This guide shows you where to find it, how to check it properly, and the small mistakes that cost you fuel, tyre life and safety.
 

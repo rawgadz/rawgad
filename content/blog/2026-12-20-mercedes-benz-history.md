@@ -11,6 +11,7 @@ imageAlt: Vintage car steering wheel and wooden dashboard seen through the windo
 seoTitle: "Mercedes-Benz History: Name, Star & Story | Rawgadz"
 seoDescription: Who was Mercedes, what the three-pointed star means and how Daimler and Benz merged in 1926. The Mercedes-Benz story, from 1886 to ABS, ESP and PRE-SAFE.
 tags: Mercedes-Benz, car history, Karl Benz, Gottlieb Daimler, video
+cluster: car-history
 ---
 In Dhaka traffic, one badge still turns heads: a three-pointed star inside a circle. Most people know it means Mercedes-Benz. Far fewer know that "Mercedes" was a ten-year-old girl, that the star was first drawn on a postcard, or that the two men behind the brand built rival cars about 100 km apart without knowing about each other.
 

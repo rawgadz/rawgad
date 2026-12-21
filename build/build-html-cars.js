@@ -84,11 +84,11 @@ function generateStandaloneCarHTML(car) {
 
   <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-neutral-200">
     <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
-      <a href="../car.html" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-500 hover:text-black transition-colors">
+      <a href="/car" class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-neutral-500 hover:text-black transition-colors">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
         Back to Cars
       </a>
-      <a href="../index.html" class="font-black text-lg tracking-wider text-black uppercase hover:opacity-80 transition-opacity">Rawgadz</a>
+      <a href="/" class="font-black text-lg tracking-wider text-black uppercase hover:opacity-80 transition-opacity">Rawgadz</a>
       <div class="w-20"></div>
     </div>
   </header>

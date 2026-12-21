@@ -11,6 +11,8 @@ imageAlt: Row of colourful 1:24 scale diecast model sports cars lined up on a di
 seoTitle: "1:24 Diecast Car Collecting Guide (Bangladesh) | Rawgadz"
 seoDescription: "Beginner's guide to 1:24 diecast cars in Bangladesh: what scale means, model size, what to check before buying, and how to clean and display your collection."
 tags: diecast cars, model cars, 1:24 scale, collecting, showpiece
+cluster: diecast
+pillar: true
 ---
 A good diecast model car does something a photo can't: you can pick it up, open the doors, turn the steering wheel and look at the engine bay. That is why more and more car lovers in Dhaka and Chattogram are putting a small metal car on their desk, bookshelf or showcase, and why diecast models have become a popular gift for birthdays and Eid.
 

@@ -11,6 +11,7 @@ imageAlt: Rear seat of a car with a seat belt and red buckles, ready to be faste
 seoTitle: Seat Belt History & How to Wear It Right | Rawgadz
 seoDescription: "How Nils Bohlin's three-point seat belt saved at least a million lives, why Volvo gave the patent away free, and how to wear a seat belt right in every seat."
 tags: seat belt, car safety, history, volvo, rear seat belt, bangladesh
+cluster: car-history
 ---
 In Dhaka, most people sit down, start the car and drive off without hearing the "click" of a seat belt. In the back seat, almost nobody buckles up. Yet the simple belt across your chest and lap is one of the most important safety inventions in history. It has a surprising story too: the company that perfected it gave the design away for free.
 

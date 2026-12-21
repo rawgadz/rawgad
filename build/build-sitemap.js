@@ -78,7 +78,41 @@ function scanDirectory(dir, rootDir, results = []) {
   return results;
 }
 
+// Real "last changed" dates from the content files. Google only trusts lastmod when it is
+// accurate, and file mtimes on Vercel are all the build time, so pages without a known
+// content date get no lastmod at all.
+function contentDates() {
+  const dates = new Map();
+  const matter = (() => { try { return require('gray-matter'); } catch (e) { return null; } })();
+  const blogJson = path.join(ROOT_DIR, 'data', 'blog.json');
+  if (fs.existsSync(blogJson)) {
+    for (const b of JSON.parse(fs.readFileSync(blogJson, 'utf-8'))) {
+      if (b.slug) dates.set(`blog/${b.slug}`, b.updated || b.date);
+    }
+  }
+  const productDir = path.join(ROOT_DIR, 'content', 'product');
+  const productsJson = path.join(ROOT_DIR, 'data', 'products.json');
+  if (fs.existsSync(productsJson) && fs.existsSync(productDir) && matter) {
+    const byId = new Map(JSON.parse(fs.readFileSync(productsJson, 'utf-8')).map(p => [String(p.id), p.slug]));
+    for (const file of fs.readdirSync(productDir).filter(f => f.endsWith('.md'))) {
+      try {
+        const { data } = matter(fs.readFileSync(path.join(productDir, file), 'utf-8'));
+        const slug = byId.get(String(data.id));
+        const fileDate = (file.match(/^(\d{4}-\d{2}-\d{2})/) || [])[1];
+        const raw = data.updated || fileDate;
+        const date = raw instanceof Date ? raw.toISOString().slice(0, 10) : (raw ? String(raw).slice(0, 10) : '');
+        if (slug && /^\d{4}-\d{2}-\d{2}$/.test(date)) dates.set(`product/${String(slug).replace(/\/+$/, '')}`, date);
+      } catch (e) { /* skip unreadable product */ }
+    }
+  }
+  // The blog index changes whenever a post is added or updated.
+  const newestBlog = [...dates.entries()].filter(([k]) => k.startsWith('blog/')).map(([, v]) => v).sort().pop();
+  if (newestBlog) dates.set('blog', newestBlog);
+  return dates;
+}
+
 function generateSitemapXml(entries) {
+  const dates = contentDates();
   const lines = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
@@ -87,13 +121,11 @@ function generateSitemapXml(entries) {
   for (const entry of entries) {
     const cleanPath = entry.relativePath.replace(/\.html$/i, '');
     const loc = cleanPath === 'index' ? `${BASE_URL}/` : `${BASE_URL}/${cleanPath}`;
-    const lastmod = entry.lastModified.toISOString().split('T')[0];
+    const lastmod = dates.get(cleanPath);
 
     lines.push('  <url>');
     lines.push(`    <loc>${loc}</loc>`);
-    lines.push(`    <lastmod>${lastmod}</lastmod>`);
-    lines.push('    <changefreq>daily</changefreq>');
-    lines.push('    <priority>0.8</priority>');
+    if (lastmod) lines.push(`    <lastmod>${lastmod}</lastmod>`);
     lines.push('  </url>');
   }
 

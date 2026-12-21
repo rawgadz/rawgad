@@ -523,8 +523,8 @@ function generateStandaloneProductHTML(rawProduct) {
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
         Back to ${catalogName}
       </a>
-      <a href="../index.html" class="font-black text-lg tracking-wider text-black uppercase hover:opacity-80 transition-opacity">Rawgadz</a>
-      <a href="../checkout.html" class="relative p-2 text-neutral-700 hover:text-black transition-colors" x-data="{ count: 0 }" x-init="count = Object.values(JSON.parse(localStorage.getItem('main_store_cart') || '{}')).reduce((a, b) => a + (b.quantity || 1), 0); window.addEventListener('cart-update-main_store_cart', () => { count = Object.values(JSON.parse(localStorage.getItem('main_store_cart') || '{}')).reduce((a, b) => a + (b.quantity || 1), 0); });">
+      <a href="/" class="font-black text-lg tracking-wider text-black uppercase hover:opacity-80 transition-opacity">Rawgadz</a>
+      <a href="/checkout" class="relative p-2 text-neutral-700 hover:text-black transition-colors" x-data="{ count: 0 }" x-init="count = Object.values(JSON.parse(localStorage.getItem('main_store_cart') || '{}')).reduce((a, b) => a + (b.quantity || 1), 0); window.addEventListener('cart-update-main_store_cart', () => { count = Object.values(JSON.parse(localStorage.getItem('main_store_cart') || '{}')).reduce((a, b) => a + (b.quantity || 1), 0); });">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
         <span x-show="count > 0" x-text="count" class="absolute top-1 right-1 bg-black text-white text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center"></span>
       </a>
@@ -1454,8 +1454,8 @@ function buildGadgetsPage() {
   html = html.replace(/<title>.*?<\/title>/i, '<title>Rawgadz - Minimalist Gadgets</title>');
   html = html.replace(/<meta\s+name="description"\s+content=".*?"\s*\/?>/i, '<meta name="description" content="Explore our curated collection of minimalist gadgets and car accessories at Rawgadz.">');
 
-  html = html.replace(/(<nav class="hidden md:flex[^>]*>[\s\S]*?<a\s+href="\.\/index\.html"\s+class=")[^"]*(")/i, '$1hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600$2');
-  html = html.replace(/(<nav class="hidden md:flex[^>]*>[\s\S]*?<a\s+href="\.\/gadgets\.html"\s+class=")[^"]*(")/i, '$1hover:text-black transition-colors font-bold text-xs tracking-wider uppercase text-black border-b-2 border-black pb-0.5$2');
+  html = html.replace(/(<nav class="hidden md:flex[^>]*>[\s\S]*?<a\s+href="\/"\s+class=")[^"]*(")/i, '$1hover:text-black transition-colors font-semibold text-xs tracking-wider uppercase text-neutral-600$2');
+  html = html.replace(/(<nav class="hidden md:flex[^>]*>[\s\S]*?<a\s+href="\/gadgets"\s+class=")[^"]*(")/i, '$1hover:text-black transition-colors font-bold text-xs tracking-wider uppercase text-black border-b-2 border-black pb-0.5$2');
 
   html = html.replace(/heroSlider\(['"]index['"]\)/g, `heroSlider('gadgets')`);
   html = html.replace(/aria-label="Hero Slider"/g, `aria-label="Gadgets Hero Slider"`);

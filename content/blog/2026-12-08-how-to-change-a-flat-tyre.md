@@ -8,9 +8,10 @@ author: iram
 excerpt: Got a flat tyre on the road? Learn how to change a car tyre safely, step by step, from where to stop and how to place the jack to the star pattern for wheel nuts and the speed limit on a spare.
 imageSrc: https://res.cloudinary.com/ostvuxgl/image/upload/v1796705731/photo-1568775376697-e16970e74861.webp
 imageAlt: Close-up of a flat car tyre on a parked car, waiting to be changed with a jack and spare
-seoTitle: How to Change a Flat Tyre Step by Step | Rawgadz
-seoDescription: "Step-by-step guide to change a flat car tyre safely in Bangladesh: where to stop, jack points, loosening wheel nuts, star pattern and driving on a spare."
+seoTitle: "How to Change a Flat Tire (Tyre) in 9 Steps | Rawgadz"
+seoDescription: "How to change a flat tire safely in 9 easy steps: where to stop, jack points, when to loosen wheel nuts, the star pattern and driving on a spare tyre."
 tags: flat tyre, car jack, wheel wrench, car care, roadside emergency, bangladesh
+cluster: roadside
 ---
 You are on the Dhaka–Mawa expressway, or on a dark road near home after a wedding, and the steering suddenly pulls to one side. Then comes the flapping "thup-thup-thup" sound. Flat tyre. In Bangladesh, nails, broken glass and sharp potholes make punctures very common, and the nearest tyre shop is not always open or close by. Most car owners can change a tyre themselves in 20 to 30 minutes, as long as they follow the steps in the right order. This guide walks you through it **safely**, step by step.
 

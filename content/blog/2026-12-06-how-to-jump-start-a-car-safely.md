@@ -11,6 +11,7 @@ imageAlt: Portable car jump starter with red and black battery clamps for starti
 seoTitle: How to Jump Start a Car Safely (Step by Step) | Rawgadz
 seoDescription: Dead car battery? Step-by-step guide to jump start a car safely with jumper cables or a portable jump starter, correct clamp order and battery warning signs.
 tags: jump starter, car battery, car care, winter, bangladesh
+cluster: roadside
 ---
 It is 7 in the morning, the office is waiting, and you turn the key. Instead of the engine, you hear a weak "rrr... rrr..." or a fast clicking sound. The battery is dead. In Dhaka this happens most often in the first cool weeks of winter, and to cars that sit for days in the garage. The good news: in most cases you can get going again in about 15 minutes with a jump start. This guide shows you how to do it **safely**, with jumper cables or with a portable jump starter, and how to tell when the battery itself has to be replaced.
 

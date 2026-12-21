@@ -11,6 +11,7 @@ imageAlt: Close-up of brown leather texture – leather grades and PU leather ex
 seoTitle: "Genuine Leather vs PU Leather: Grades Explained | Rawgadz"
 seoDescription: Full grain, top grain, genuine, bonded or PU leather – what each really means, why cheap leather cracks, and which material suits a car steering cover.
 tags: leather, genuine leather, PU leather, steering wheel cover, video
+cluster: steering
 ---
 "Bhai, ekdom 100% genuine leather!" We have all heard this line in a shop, and many of us have paid extra for it. Then, a few months later, the belt cracks, the wallet peels or the car seat starts flaking. So was it fake?
 

@@ -11,6 +11,8 @@ imageSrc: https://res.cloudinary.com/ostvuxgl/image/upload/v1796377939/photo-176
 seoTitle: "History of the Wheel: Who Invented It? | Rawgadz"
 seoDescription: Who invented the wheel? The 5,000-year story from the oldest wooden wheel and spoked chariots to Cugnot's steam vehicle and the 1886 Benz car.
 tags: history of the wheel, car history, automobile, video
+cluster: car-history
+pillar: true
 ---
 Today we cover in minutes a distance that once took a whole day. Yet for most of human history there was no engine, no car, and not even a wheel. Moving a heavy load a few kilometres meant dragging it, carrying it or floating it on water.
 

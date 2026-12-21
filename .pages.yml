@@ -306,6 +306,17 @@ content:
         label: Main Image URL
         required: true
         description: "Paste the full image link (e.g., https://example.com/image.png)"
+      - name: cluster
+        type: select
+        label: Topic cluster
+        required: false
+        description: "Which topic group this post belongs to (decides the section on /blog and the 'More in ...' links)."
+        options:
+          values: [roadside, steering, interior, car-history, diecast, guides]
+      - name: pillar
+        type: boolean
+        label: Main guide of its topic (pillar)
+        required: false
       - name: imageAlt
         type: string
         label: Main Image Alt Text

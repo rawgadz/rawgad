@@ -11,6 +11,7 @@ imageAlt: A car driving on a winding highway through green forested hills on a r
 seoTitle: Road Trip Checklist from Dhaka (Winter) | Rawgadz
 seoDescription: "Winter road trip checklist from Dhaka to Cox's Bazar, Sylhet and Sajek: car checks, tyre pressure, fog driving tips, emergency kit and comfort gear."
 tags: road trip, car checklist, cox's bazar, sylhet, sajek, winter driving, bangladesh
+cluster: roadside
 ---
 December and January are road trip season in Bangladesh. The weather is cool, the roads are dry, and many families from Dhaka head to Cox's Bazar, Sylhet's tea gardens or the hills of Sajek. Driving your own car gives you freedom: stop where you like, carry the whole family, and come back with a boot full of shutki or Sylhet tea.
 
