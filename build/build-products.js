@@ -503,6 +503,7 @@ function generateStandaloneProductHTML(rawProduct) {
   <script type="application/ld+json">${breadcrumbJsonLd}</script>${faqJsonLd ? `
   <script type="application/ld+json">${faqJsonLd}</script>` : ''}
   <script src="/js/favicon.js" defer></script>
+  <script src="/js/search.js" defer></script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
   <script src="/js/stock.js"></script>
@@ -524,10 +525,13 @@ function generateStandaloneProductHTML(rawProduct) {
         Back to ${catalogName}
       </a>
       <a href="/" class="font-black text-lg tracking-wider text-black uppercase hover:opacity-80 transition-opacity">Rawgadz</a>
+      <div class="flex items-center gap-1">
+      <div data-rg-search="compact" class="flex items-center"></div>
       <a href="/checkout" class="relative p-2 text-neutral-700 hover:text-black transition-colors" x-data="{ count: 0 }" x-init="count = Object.values(JSON.parse(localStorage.getItem('main_store_cart') || '{}')).reduce((a, b) => a + (b.quantity || 1), 0); window.addEventListener('cart-update-main_store_cart', () => { count = Object.values(JSON.parse(localStorage.getItem('main_store_cart') || '{}')).reduce((a, b) => a + (b.quantity || 1), 0); });">
         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg>
         <span x-show="count > 0" x-text="count" class="absolute top-1 right-1 bg-black text-white text-[10px] font-black w-4 h-4 rounded-full flex items-center justify-center"></span>
       </a>
+      </div>
     </div>
   </header>
 
@@ -880,6 +884,13 @@ ${buildRelatedGuidesHtml(product)}
           availabilityMap: {},
 
           init() {
+            try {
+              const vParam = new URLSearchParams(window.location.search).get('v');
+              if (vParam && Array.isArray(this.product.types)) {
+                const vIdx = this.product.types.findIndex(t => t && t.subProductId === vParam);
+                if (vIdx >= 0) { this.selectedTypeIndex = vIdx; this.selectedSubProductIndex = 0; }
+              }
+            } catch (e) {}
             this.ensureValidSelection();
             this.syncCart();
             this.loadAvailability();

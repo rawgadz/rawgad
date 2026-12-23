@@ -72,6 +72,7 @@ function generateStandaloneCarHTML(car) {
   
   <script src="https://cdn.tailwindcss.com"></script>
   <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+  <script src="/js/search.js" defer></script>
   <script src="/js/stock.js"></script>
   <script src="/js/meta-pixel.js"></script>
 
@@ -89,7 +90,7 @@ function generateStandaloneCarHTML(car) {
         Back to Cars
       </a>
       <a href="/" class="font-black text-lg tracking-wider text-black uppercase hover:opacity-80 transition-opacity">Rawgadz</a>
-      <div class="w-20"></div>
+      <div class="w-20 flex justify-end"><div data-rg-search="compact" class="flex items-center"></div></div>
     </div>
   </header>
 

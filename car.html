@@ -28,6 +28,7 @@
     .filter-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.2); border-radius: 4px; }
     .filter-scroll::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.4); }
   </style>
+  <script src="/js/search.js" defer></script>
 </head>
 <body class="bg-neutral-950 min-h-screen flex flex-col font-sans text-neutral-100 selection:bg-white selection:text-black" x-data="carsPage()" x-cloak>
 
@@ -94,6 +95,7 @@
       </nav>
 
       <div class="flex items-center gap-3 ml-auto flex-shrink-0">
+        <div data-rg-search class="flex items-center"></div>
 
         <button
           @click="$store.cart.isOpen = true"

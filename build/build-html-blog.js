@@ -194,6 +194,7 @@ function generateHTML(blog, allBlogs) {
   <script src="/js/stock.js"></script>
   <script src="/js/meta-pixel.js"></script>
   <script src="/js/favicon.js" defer></script>
+  <script src="/js/search.js" defer></script>
   <style>
     [x-cloak] { display: none !important; }
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -229,6 +230,7 @@ function generateHTML(blog, allBlogs) {
       </a>
       <a href="/" class="font-black text-lg tracking-wider text-black uppercase hover:opacity-80 transition-opacity">Rawgadz</a>
       <nav class="flex items-center gap-4 text-xs font-bold uppercase tracking-wider text-neutral-500">
+        <div data-rg-search="compact" class="flex items-center"></div>
         <a href="/car-steering-cover" class="hidden sm:inline hover:text-black">Steering Covers</a>
         <a href="/car_accessories" class="hover:text-black">Shop</a>
       </nav>
