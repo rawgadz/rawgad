@@ -49,7 +49,7 @@ If your car is due for a service, do it before the trip. A small problem in Dhak
 
 ## What to Pack in the Car
 
-A good road trip bag is half emergency kit, half comfort kit.
+A good road trip bag is half emergency kit, half comfort kit. For the full list of what to keep in the boot all year, see our [car emergency kit checklist](/blog/car-emergency-kit-checklist).
 
 ### Emergency gear
 

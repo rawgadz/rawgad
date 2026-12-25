@@ -30,6 +30,7 @@ Techland, BDShop, Daraz). We win with how-to / guide searches, then link readers
 - [x] 2026-12-18 how-the-first-car-worked-benz-patent-motorwagen (YouTube Episode 02 first car / Benz Patent-Motorwagen video; diecast-alloy-cars, 1:24 Supra A80, 1:32 1970 Dodge Charger R/T, /car-steering-cover; history-of-the-wheel now links to it)
 - [x] 2026-12-20 mercedes-benz-history (YouTube Mercedes-Benz hidden history video PLVDbSG0mEQ; diecast-alloy-cars, 1:24 Supra A80, German style leather steering cover, /car-steering-cover; Benz Motorwagen post now links to it)
 - [x] 2026-12-22 skid-vs-slip-tyre-grip-wet-roads (YouTube Skid vs Slip video B5UdfbyqUf4; jump starter/inflator, jack combo, PVC floor mat; links tyre pressure, flat tyre, road trip posts)
+- [x] 2026-12-25 car-emergency-kit-checklist (PILLAR roadside; jump starter/inflator, jack combo, modern jack wrench, AC vent brush; road-trip post now links to it)
 
 ### Open (write in this order)
 
@@ -48,9 +49,8 @@ box listing every blog post that links to them, so each product link also builds
 When a new pillar is published, also add a link to it from the older posts in that cluster.
 
 #### Cluster 1: Roadside emergency & tyres (cluster: roadside) (products: jump starter/inflator, jack combo, modern jack wrench)
-Pillar: car-emergency-kit-checklist (new). Already in this cluster: tyre pressure, jump start, flat tyre,
+Pillar: car-emergency-kit-checklist (published 2026-12-25). Already in this cluster: tyre pressure, jump start, flat tyre,
 stuck wheel nuts, road trip checklist.
-- [ ] PILLAR: Car emergency kit checklist for Bangladesh roads → jump starter, jack combo, modern wrench, AC brush
 - [ ] Which car jack do I need? 1.5 ton vs 2 ton vs 3 ton explained → jack combo
 - [ ] Portable tyre inflator vs petrol pump air: is it worth buying? → inflator
 - [ ] Spare tyre care: the tyre everyone forgets → inflator, jack
@@ -107,3 +107,4 @@ When the owner publishes a new YouTube video (youtube.com/@rawgadz), write a com
 ## Hero image pending
 Posts published with a fallback product photo because Cloudinary could not be opened. The scheduled run replaces these first (STEP H).
 - [x] how-the-first-car-worked-benz-patent-motorwagen (fixed 2026-12-20)
+- [ ] car-emergency-kit-checklist (Unsplash photo-1623048793098-1f9638de7c49 chosen)
